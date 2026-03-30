@@ -1,12 +1,16 @@
 import './style.css'
 
 import type { HydrationData } from '#/hydration-data.d.ts'
+import { Trans } from '@lingui/react/macro'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ErrorBoundary } from 'react-error-boundary'
-import { LocaleProvider } from './locales/locale-provider.tsx'
-import { AuthorizeView } from './views/authorize/authorize-view.tsx'
-import { ErrorView } from './views/error/error-view.tsx'
+import { ErrorCard } from '#/components/utils/error-card.tsx'
+import { CustomizationProvider } from '#/contexts/customization.tsx'
+import { LayoutWelcome } from '#/layouts/layout-welcome'
+import { LocaleProvider } from '#/locales/locale-provider.tsx'
+import { AuthorizeView } from '#/routes/oauth/authorize/authorize-view.tsx'
+import { SessionsProvider } from './contexts/sessions'
 
 const {
   __authorizeData: authorizeData,
@@ -32,18 +36,20 @@ const container = document.getElementById('root')!
 
 createRoot(container).render(
   <StrictMode>
-    <LocaleProvider userLocales={authorizeData.uiLocales?.split(' ')}>
-      <ErrorBoundary
-        fallbackRender={({ error }) => (
-          <ErrorView error={error} customizationData={customizationData} />
-        )}
-      >
-        <AuthorizeView
-          authorizeData={authorizeData}
-          customizationData={customizationData}
-          initialSessions={initialSessions}
-        />
-      </ErrorBoundary>
-    </LocaleProvider>
+    <CustomizationProvider value={customizationData}>
+      <SessionsProvider initialSessions={initialSessions}>
+        <LocaleProvider userLocales={authorizeData.uiLocales?.split(' ')}>
+          <ErrorBoundary
+            fallbackRender={({ error }) => (
+              <LayoutWelcome title={<Trans>Error</Trans>}>
+                <ErrorCard error={error} />
+              </LayoutWelcome>
+            )}
+          >
+            <AuthorizeView authorizeData={authorizeData} />
+          </ErrorBoundary>
+        </LocaleProvider>
+      </SessionsProvider>
+    </CustomizationProvider>
   </StrictMode>,
 )

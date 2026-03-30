@@ -1,29 +1,29 @@
 import { useLingui } from '@lingui/react/macro'
 import { clsx } from 'clsx'
 import { JSX, ReactNode } from 'react'
-import type { CustomizationData } from '@atproto/oauth-provider-api'
-import { Override } from '../../lib/util.ts'
-import { PageFooter } from '../utils/page-footer.tsx'
+import { useCustomizationData } from '#/contexts/customization.tsx'
+import { PageFooter } from '../components/utils/page-footer.tsx'
+import { Override } from '../lib/util.ts'
 
 export type LayoutWelcomeProps = Override<
   JSX.IntrinsicElements['div'],
   {
-    customizationData?: CustomizationData
     title?: ReactNode
-    htmlTitle?: string
   }
 >
 
 export function LayoutWelcome({
-  customizationData: { logo, name, links } = {},
   title,
-  htmlTitle = typeof title === 'string' ? title : name,
 
   // div
   className,
   children,
   ...props
 }: LayoutWelcomeProps) {
+  const { logo, name, links } = useCustomizationData()
+
+  const htmlTitle = typeof title === 'string' ? title : name
+
   const { t } = useLingui()
 
   return (

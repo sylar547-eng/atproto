@@ -1,15 +1,15 @@
 import { Trans } from '@lingui/react/macro'
 import { useRef, useState } from 'react'
-import { Fieldset } from '../../../components/forms/fieldset.tsx'
 import {
   FormCardAsync,
   FormCardAsyncProps,
-} from '../../../components/forms/form-card-async.tsx'
-import { InputNewPassword } from '../../../components/forms/input-new-password.tsx'
-import { InputToken } from '../../../components/forms/input-token.tsx'
-import { Admonition } from '../../../components/utils/admonition.tsx'
-import { useRandomString } from '../../../hooks/use-random-string.ts'
-import { Override } from '../../../lib/util.ts'
+} from '#/components/forms/form-card-async.tsx'
+import { FormField } from '#/components/forms/form-fieldset'
+import { InputNewPassword } from '#/components/forms/input-new-password.tsx'
+import { InputToken } from '#/components/forms/input-token.tsx'
+import { Admonition } from '#/components/utils/admonition.tsx'
+import { useRandomString } from '#/hooks/use-random-string.ts'
+import { Override } from '#/lib/util.ts'
 
 export type ResetPasswordConfirmFormProps = Override<
   FormCardAsyncProps,
@@ -56,7 +56,7 @@ export function ResetPasswordConfirmForm({
         </Trans>
       </Admonition>
 
-      <Fieldset label={<Trans>Reset code</Trans>}>
+      <FormField label={<Trans>Reset code</Trans>}>
         <InputToken
           name="code"
           aria-labelledby={tokenAriaId}
@@ -69,9 +69,9 @@ export function ResetPasswordConfirmForm({
             if (token) passwordRef.current?.focus()
           }}
         />
-      </Fieldset>
+      </FormField>
 
-      <Fieldset label={<Trans>New password</Trans>}>
+      <FormField label={<Trans>New password</Trans>}>
         <InputNewPassword
           ref={passwordRef}
           name="password"
@@ -80,7 +80,7 @@ export function ResetPasswordConfirmForm({
           password={password}
           onPassword={setPassword}
         />
-      </Fieldset>
+      </FormField>
     </FormCardAsync>
   )
 }

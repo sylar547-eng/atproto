@@ -1,10 +1,15 @@
 import './style.css'
 
 import type { HydrationData } from '#/hydration-data.d.ts'
-import { StrictMode } from 'react'
+import { Trans } from '@lingui/react/macro'
+import { StrictMode, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
-import { LocaleProvider } from './locales/locale-provider.tsx'
-import { CookieErrorView } from './views/error/cookie-error-view.tsx'
+import { Button } from '#/components/forms/button.tsx'
+import { FormCard } from '#/components/forms/form-card.tsx'
+import { Admonition } from '#/components/utils/admonition.tsx'
+import { CustomizationProvider } from '#/contexts/customization.tsx'
+import { LayoutTitlePage } from '#/layouts/layout-title-page'
+import { LocaleProvider } from '#/locales/locale-provider.tsx'
 
 const {
   //
@@ -16,11 +21,40 @@ const container = document.getElementById('root')!
 
 createRoot(container).render(
   <StrictMode>
-    <LocaleProvider>
-      <CookieErrorView
-        continueUrl={continueUrl}
-        customizationData={customizationData}
-      />
-    </LocaleProvider>
+    <CustomizationProvider value={customizationData}>
+      <LocaleProvider>
+        <CookieErrorView />
+      </LocaleProvider>
+    </CustomizationProvider>
   </StrictMode>,
 )
+
+function CookieErrorView() {
+  const url = useMemo(() => new URL(continueUrl), [continueUrl])
+
+  return (
+    <LayoutTitlePage title={<Trans>Cookie Error</Trans>}>
+      <FormCard
+        action={url.origin}
+        method="GET"
+        actions={
+          <Button type="submit" color="primary">
+            <Trans>Continue</Trans>
+          </Button>
+        }
+      >
+        {Array.from(url.searchParams).map(([key, value]) => (
+          <input key={key} type="hidden" name={key} value={value} />
+        ))}
+        <Admonition>
+          <Trans>
+            It seems that your browser is not accepting cookies. Press
+            "Continue" to try again. If the error persists, please ensure that
+            your privacy settings allow cookies for the "{url.hostname}"
+            website.
+          </Trans>
+        </Admonition>
+      </FormCard>
+    </LayoutTitlePage>
+  )
+}

@@ -5,16 +5,16 @@ import {
   AsyncActionController,
   FormCardAsync,
   FormCardAsyncProps,
-} from '../../../components/forms/form-card-async.tsx'
-import { InputText } from '../../../components/forms/input-text.tsx'
-import { Admonition } from '../../../components/utils/admonition.tsx'
+} from '#/components/forms/form-card-async.tsx'
+import { InputText } from '#/components/forms/input-text.tsx'
+import { Admonition } from '#/components/utils/admonition.tsx'
 import {
   AtSymbolIcon,
   CheckMarkIcon,
   XMarkIcon,
-} from '../../../components/utils/icons.tsx'
-import { mergeRefs } from '../../../lib/ref.ts'
-import { Override } from '../../../lib/util.ts'
+} from '#/components/utils/icons.tsx'
+import { mergeRefs } from '#/lib/ref.ts'
+import { Override } from '#/lib/util.ts'
 
 /**
  * Spec limit is 63, but in practice, we've limited it to 18 in our implementations.

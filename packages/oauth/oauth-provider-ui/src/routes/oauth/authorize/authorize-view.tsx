@@ -1,15 +1,15 @@
-import type { AuthorizeData } from '#/hydration-data.d.ts'
+import { AuthorizeData } from '#/hydration-data.js'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { useEffect, useState } from 'react'
-import type { CustomizationData, Session } from '@atproto/oauth-provider-api'
+import { useCallback, useEffect, useState } from 'react'
 import { OAuthPromptMode } from '@atproto/oauth-types'
+import { useCustomizationData } from '#/contexts/customization.tsx'
+import { useSessions } from '#/contexts/sessions.tsx'
+import { useBoundDispatch } from '#/hooks/use-bound-dispatch.ts'
 import {
   LayoutTitlePage,
   LayoutTitlePageProps,
-} from '../../components/layouts/layout-title-page.tsx'
-import { useApi } from '../../hooks/use-api.ts'
-import { useBoundDispatch } from '../../hooks/use-bound-dispatch.ts'
-import { Override } from '../../lib/util.ts'
+} from '#/layouts/layout-title-page.tsx'
+import { Override } from '#/lib/util.ts'
 import { ConsentView } from './consent/consent-view.tsx'
 import { ResetPasswordView } from './reset-password/reset-password-view.tsx'
 import { SignInView } from './sign-in/sign-in-view.tsx'
@@ -19,9 +19,7 @@ import { WelcomeView } from './welcome/welcome-view.tsx'
 export type AuthorizeViewProps = Override<
   LayoutTitlePageProps,
   {
-    customizationData?: CustomizationData
     authorizeData: AuthorizeData
-    initialSessions: readonly Session[]
   }
 >
 
@@ -53,27 +51,24 @@ function getInitialView(
 
 export function AuthorizeView({
   authorizeData,
-  initialSessions,
-  customizationData,
 
   // LayoutTitlePage
   ...props
 }: AuthorizeViewProps) {
   const { t } = useLingui()
+  const { availableUserDomains } = useCustomizationData()
+  const { hasInitialSessions } = useSessions()
 
   const forceSignIn = authorizeData.loginHint != null
 
-  const hasAvailableSessions = Boolean(initialSessions.length)
-  const hasAvailableUserDomains = Boolean(
-    customizationData?.availableUserDomains?.length,
-  )
+  const hasAvailableUserDomains = Boolean(availableUserDomains?.length)
   const canSignUp = !forceSignIn && hasAvailableUserDomains
 
   const initialView = getInitialView(
     authorizeData.promptMode,
     hasAvailableUserDomains,
     forceSignIn,
-    hasAvailableSessions,
+    hasInitialSessions,
   )
 
   const [view, setView] = useState<View>(initialView)
@@ -98,23 +93,52 @@ export function AuthorizeView({
     doConfirmResetPassword,
     doConsent,
     doReject,
-  } = useApi({
-    sessions: initialSessions,
-    onRedirected: showDone,
-  })
+  } = useSessions()
 
   const homeView = !canSignUp || sessions.length ? View.SignIn : View.Welcome
   const showHome = useBoundDispatch(setView, homeView)
   const showSignUpIfAllowed = canSignUp ? showSignUp : undefined
+
+  const performRedirect = useCallback(
+    (url: string) => {
+      // @TODO At this point, the request cannot be accepted/rejected anymore.
+      // We should probably change the app's state to something that indicates
+      // that in order to improve UX in case the user comes back to the app.
+      // This is currently ensured by the backend (through back-forward cache
+      // busting) but handling it here would provide a better UX since the
+      // backend will remove (and prevent access) to accepted/rejected requests
+      // data, while the back-forward cache remembers them.
+
+      window.location.href = url
+      setTimeout(showDone)
+    },
+    [showDone],
+  )
+
+  const doConsentAndRedirect = useCallback(
+    async (...args: Parameters<typeof doConsent>) => {
+      const { url } = await doConsent(...args)
+      performRedirect(url)
+    },
+    [doConsent, performRedirect],
+  )
+
+  const doRejectAndRedirect = useCallback(
+    async (...args: Parameters<typeof doReject>) => {
+      const { url } = await doReject(...args)
+      performRedirect(url)
+    },
+    [doReject, performRedirect],
+  )
 
   // Navigate when the user signs-in (selects a new session)
   const session = sessions.find((s) => s.selected && !s.loginRequired)
   useEffect(() => {
     if (session) {
       if (session.consentRequired) showConsent()
-      else doConsent(session.account.sub)
+      else doConsentAndRedirect(session.account.sub)
     }
-  }, [session, doConsent, showConsent])
+  }, [session, doConsentAndRedirect, showConsent])
 
   // Fool-proofing
   useEffect(() => {
@@ -131,10 +155,9 @@ export function AuthorizeView({
     return (
       <WelcomeView
         {...props}
-        customizationData={customizationData}
         onSignIn={showSignIn}
         onSignUp={showSignUpIfAllowed}
-        onCancel={doReject}
+        onCancel={doRejectAndRedirect}
       />
     )
   }
@@ -143,7 +166,6 @@ export function AuthorizeView({
     return (
       <SignUpView
         {...props}
-        customizationData={customizationData}
         onValidateNewHandle={doValidateNewHandle}
         onBack={showHome}
         onDone={doSignUp}
@@ -172,7 +194,7 @@ export function AuthorizeView({
         selectSub={selectSub}
         onSignIn={doSignIn}
         onSignUp={showSignUpIfAllowed}
-        onBack={homeView === View.SignIn ? doReject : showHome}
+        onBack={homeView === View.SignIn ? doRejectAndRedirect : showHome}
         backLabel={homeView === View.SignIn ? t`Cancel` : undefined}
         onForgotPassword={(email) => {
           showResetPassword()
@@ -196,8 +218,8 @@ export function AuthorizeView({
         permissionSets={authorizeData.permissionSets}
         account={session.account}
         scope={authorizeData.scope}
-        onConsent={(scope) => doConsent(session.account.sub, scope)}
-        onReject={doReject}
+        onConsent={(scope) => doConsentAndRedirect(session.account.sub, scope)}
+        onReject={doRejectAndRedirect}
         onBack={
           forceSignIn
             ? undefined

@@ -1,24 +1,24 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { ReactNode, useCallback, useRef, useState } from 'react'
-import { Button } from '../../../components/forms/button.tsx'
-import { Fieldset } from '../../../components/forms/fieldset.tsx'
+import { Button } from '#/components/forms/button.tsx'
 import {
   FormCardAsync,
   FormCardAsyncProps,
-} from '../../../components/forms/form-card-async.tsx'
-import { InputCheckbox } from '../../../components/forms/input-checkbox.tsx'
-import { InputPassword } from '../../../components/forms/input-password.tsx'
-import { InputText } from '../../../components/forms/input-text.tsx'
-import { InputToken } from '../../../components/forms/input-token.tsx'
-import { Admonition } from '../../../components/utils/admonition.tsx'
-import { AtSymbolIcon } from '../../../components/utils/icons.tsx'
-import { AsyncActionController } from '../../../hooks/use-async-action.ts'
+} from '#/components/forms/form-card-async.tsx'
+import { FormField } from '#/components/forms/form-fieldset'
+import { InputCheckbox } from '#/components/forms/input-checkbox.tsx'
+import { InputPassword } from '#/components/forms/input-password.tsx'
+import { InputText } from '#/components/forms/input-text.tsx'
+import { InputToken } from '#/components/forms/input-token.tsx'
+import { Admonition } from '#/components/utils/admonition.tsx'
+import { AtSymbolIcon } from '#/components/utils/icons.tsx'
+import { AsyncActionController } from '#/hooks/use-async-action.ts'
 import {
   InvalidCredentialsError,
   SecondAuthenticationFactorRequiredError,
-} from '../../../lib/api.ts'
-import { mergeRefs } from '../../../lib/ref.ts'
-import { Override } from '../../../lib/util.ts'
+} from '#/lib/api.ts'
+import { mergeRefs } from '#/lib/ref.ts'
+import { Override } from '#/lib/util.ts'
 
 export type SignInFormOutput = {
   username: string
@@ -143,7 +143,7 @@ export function SignInForm({
       }
       onSubmit={doSubmit}
     >
-      <Fieldset disabled={loading} label={<Trans>Identifier</Trans>}>
+      <FormField disabled={loading} label={<Trans>Identifier</Trans>}>
         <InputText
           icon={<AtSymbolIcon className="w-5" />}
           name="username"
@@ -165,9 +165,9 @@ export function SignInForm({
             setUsername(event.target.value)
           }}
         />
-      </Fieldset>
+      </FormField>
 
-      <Fieldset disabled={loading} label={<Trans>Password</Trans>}>
+      <FormField disabled={loading} label={<Trans>Password</Trans>}>
         <InputPassword
           name="password"
           onChange={(event) => {
@@ -195,7 +195,7 @@ export function SignInForm({
           autoFocus={usernameReadonly}
           required
         />
-      </Fieldset>
+      </FormField>
 
       <Admonition role="alert" title={<Trans>Warning</Trans>}>
         <Trans>
@@ -215,7 +215,7 @@ export function SignInForm({
       </InputCheckbox>
 
       {secondFactor && (
-        <Fieldset
+        <FormField
           key="2fa"
           disabled={loading}
           label={<Trans>2FA Confirmation</Trans>}
@@ -237,7 +237,7 @@ export function SignInForm({
               </Trans>
             </p>
           </div>
-        </Fieldset>
+        </FormField>
       )}
     </FormCardAsync>
   )

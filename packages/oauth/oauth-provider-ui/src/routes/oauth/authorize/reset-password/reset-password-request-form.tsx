@@ -1,16 +1,16 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { useCallback, useRef, useState } from 'react'
-import { Fieldset } from '../../../components/forms/fieldset.tsx'
 import {
   AsyncActionController,
   FormCardAsync,
   FormCardAsyncProps,
-} from '../../../components/forms/form-card-async.tsx'
-import { InputEmailAddress } from '../../../components/forms/input-email-address.tsx'
-import { Admonition } from '../../../components/utils/admonition.tsx'
-import { useRandomString } from '../../../hooks/use-random-string.ts'
-import { mergeRefs } from '../../../lib/ref.ts'
-import { Override } from '../../../lib/util.ts'
+} from '#/components/forms/form-card-async.tsx'
+import { FormField } from '#/components/forms/form-fieldset'
+import { InputEmailAddress } from '#/components/forms/input-email-address.tsx'
+import { Admonition } from '#/components/utils/admonition.tsx'
+import { useRandomString } from '#/hooks/use-random-string.ts'
+import { mergeRefs } from '#/lib/ref.ts'
+import { Override } from '#/lib/util.ts'
 
 export type ResetPasswordRequestFormProps = Override<
   Omit<FormCardAsyncProps, 'children'>,
@@ -52,7 +52,7 @@ export function ResetPasswordRequestForm({
       invalid={invalid || !email}
       onSubmit={doSubmit}
     >
-      <Fieldset label={<Trans>Email address</Trans>}>
+      <FormField label={<Trans>Email address</Trans>}>
         <InputEmailAddress
           name="email"
           placeholder={t`Enter your email address`}
@@ -72,7 +72,7 @@ export function ResetPasswordRequestForm({
             "reset code" so you can set a new password.
           </Trans>
         </Admonition>
-      </Fieldset>
+      </FormField>
     </FormCardAsync>
   )
 }

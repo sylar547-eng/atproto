@@ -1,56 +1,73 @@
 import { useLingui } from '@lingui/react/macro'
-import { useCallback, useState } from 'react'
+import {
+  ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+} from 'react'
 import { useErrorBoundary } from 'react-error-boundary'
+import { Session } from '@atproto/oauth-provider-api'
 import type {
   Account,
   ConfirmResetPasswordInput,
   InitiatePasswordResetInput,
-  Session,
   SignInInput,
   SignUpInput,
   VerifyHandleAvailabilityInput,
 } from '@atproto/oauth-provider-api'
-import { Api, UnknownRequestUriError } from '../lib/api.ts'
-import { upsert } from '../lib/util.ts'
-
-/**
- * Any function wrapped with this helper will automatically show the error
- * boundary when an `UnknownRequestUriError` is thrown. This typically happens
- * in development, or if the user left its browser session open for a (very)
- * long time.
- *
- * @note Requires an error boundary to be present in the component tree.
- */
-function useSafeCallback<F extends (...a: any) => any>(fn: F, deps: unknown[]) {
-  const { showBoundary } = useErrorBoundary<UnknownRequestUriError>()
-
-  return useCallback(
-    async (...args: Parameters<F>): Promise<Awaited<ReturnType<F>>> => {
-      try {
-        return await fn(...args)
-      } catch (error) {
-        if (error instanceof UnknownRequestUriError) showBoundary(error)
-        throw error
-      }
-    },
-    deps.concat(showBoundary),
-  )
-}
+import { Api, UnknownRequestUriError } from '#/lib/api.ts'
+import { upsert } from '#/lib/util.ts'
 
 export type SessionWithToken = Session & {
   ephemeralToken?: string
 }
 
-export function useApi({
-  sessions: sessionsInit = [],
-  onRedirected,
+type SessionsData = {
+  hasInitialSessions: boolean
+  sessions: readonly SessionWithToken[]
+  selectSub: (sub: string | null) => void
+  doSignIn: (
+    data: Omit<SignInInput, 'locale'>,
+    signal?: AbortSignal | undefined,
+  ) => Promise<void>
+  doInitiatePasswordReset: (
+    data: Omit<InitiatePasswordResetInput, 'locale'>,
+    signal?: AbortSignal | undefined,
+  ) => Promise<void>
+  doConfirmResetPassword: (
+    data: ConfirmResetPasswordInput,
+    signal?: AbortSignal | undefined,
+  ) => Promise<void>
+  doValidateNewHandle: (
+    data: VerifyHandleAvailabilityInput,
+    signal?: AbortSignal | undefined,
+  ) => Promise<void>
+  doSignUp: (
+    data: Omit<SignUpInput, 'locale'>,
+    signal?: AbortSignal | undefined,
+  ) => Promise<void>
+  doConsent: (
+    sub: string,
+    scope?: string | undefined,
+  ) => Promise<{ url: string }>
+  doReject: () => Promise<{ url: string }>
+}
+
+const SessionsContext = createContext<null | SessionsData>(null)
+
+export function SessionsProvider({
+  children,
+  initialSessions,
 }: {
-  sessions?: readonly Session[]
-  onRedirected?: () => void
+  children: ReactNode
+  initialSessions: readonly Session[]
 }) {
+  const hasInitialSessions = Boolean(initialSessions.length)
+
   const [api] = useState(() => new Api())
   const [sessions, setSessions] =
-    useState<readonly SessionWithToken[]>(sessionsInit)
+    useState<readonly SessionWithToken[]>(initialSessions)
 
   const { i18n } = useLingui()
   const { locale } = i18n
@@ -100,20 +117,6 @@ export function useApi({
       )
     },
     [setSessions],
-  )
-
-  const performRedirect = useCallback(
-    (url: string | URL) => {
-      // @TODO At this point, the request cannot be accepted/rejected anymore.
-      // We should probably change the app's state to something that indicates
-      // that in order to improve UX in case the user comes back to the app.
-      // This is currently ensured by the backend (through back-forward cache
-      // busting) but handling it here would provide a better UX.
-
-      window.location.href = String(url)
-      if (onRedirected) setTimeout(onRedirected)
-    },
-    [onRedirected],
   )
 
   const doSignIn = useSafeCallback(
@@ -176,23 +179,17 @@ export function useApi({
       // If "remember me" was unchecked, we need to use the ephemeral token to
       // authenticate the request.
       const bearer = sessions.find((s) => s.account.sub === sub)?.ephemeralToken
-      const { url } = await api.fetch(
-        'POST',
-        '/consent',
-        { sub, scope },
-        { bearer },
-      )
-      performRedirect(url)
+      return api.fetch('POST', '/consent', { sub, scope }, { bearer })
     },
-    [api, sessions, performRedirect],
+    [api, sessions],
   )
 
   const doReject = useSafeCallback(async () => {
-    const { url } = await api.fetch('POST', '/reject', {})
-    performRedirect(url)
-  }, [api, performRedirect])
+    return api.fetch('POST', '/reject', {})
+  }, [api])
 
-  return {
+  const value = {
+    hasInitialSessions,
     sessions,
     selectSub,
 
@@ -204,4 +201,40 @@ export function useApi({
     doConsent,
     doReject,
   }
+
+  return (
+    <SessionsContext.Provider value={value}>
+      {children}
+    </SessionsContext.Provider>
+  )
+}
+
+export function useSessions() {
+  const value = useContext(SessionsContext)
+  if (value) return value
+  throw new Error('useSessions must be used within a SessionsProvider')
+}
+
+/**
+ * Any function wrapped with this helper will automatically show the error
+ * boundary when an `UnknownRequestUriError` is thrown. This typically happens
+ * in development, or if the user left its browser session open for a (very)
+ * long time.
+ *
+ * @note Requires an error boundary to be present in the component tree.
+ */
+function useSafeCallback<F extends (...a: any) => any>(fn: F, deps: unknown[]) {
+  const { showBoundary } = useErrorBoundary<UnknownRequestUriError>()
+
+  return useCallback(
+    async (...args: Parameters<F>): Promise<Awaited<ReturnType<F>>> => {
+      try {
+        return await fn(...args)
+      } catch (error) {
+        if (error instanceof UnknownRequestUriError) showBoundary(error)
+        throw error
+      }
+    },
+    deps.concat(showBoundary),
+  )
 }

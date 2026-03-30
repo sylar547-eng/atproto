@@ -4,7 +4,7 @@ import { useRandomString } from '../../hooks/use-random-string.ts'
 import { mergeRefs } from '../../lib/ref.ts'
 import { Override } from '../../lib/util.ts'
 import { Checkbox } from './checkbox.tsx'
-import { FieldsetContext } from './fieldset.tsx'
+import { FieldsetContext } from './form-fieldset.tsx'
 import { InputContainer } from './input-container.tsx'
 
 export type InputCheckboxProps = Override<

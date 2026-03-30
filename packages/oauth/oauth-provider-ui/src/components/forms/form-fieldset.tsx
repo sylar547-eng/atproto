@@ -12,20 +12,20 @@ export const FieldsetContext = createContext<FieldsetContextValue>({
 })
 FieldsetContext.displayName = 'FieldsetContext'
 
-export type FieldsetCardProps = Override<
+export type FormFieldProps = Override<
   Omit<JSX.IntrinsicElements['fieldset'], 'aria-labelledby'>,
   {
     label?: ReactNode
   }
 >
 
-export function Fieldset({
+export function FormField({
   label,
   children,
   disabled,
   ...props
-}: FieldsetCardProps) {
-  const labelId = useRandomString({ prefix: 'fieldset-' })
+}: FormFieldProps) {
+  const labelId = useRandomString({ prefix: 'form-field-' })
 
   const contextValue = useMemo(
     () => ({

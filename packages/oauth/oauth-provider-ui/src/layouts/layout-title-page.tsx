@@ -1,30 +1,27 @@
 import { clsx } from 'clsx'
 import { JSX, ReactNode } from 'react'
-import type { CustomizationData } from '@atproto/oauth-provider-api'
-import { Override } from '../../lib/util.ts'
-import { LocaleSelector } from '../../locales/locale-selector.tsx'
+import { Override } from '../lib/util.ts'
+import { LocaleSelector } from '../locales/locale-selector.tsx'
 
 export type LayoutTitlePageProps = Override<
   JSX.IntrinsicElements['div'],
   {
-    customizationData?: CustomizationData
     title?: ReactNode
-    htmlTitle?: string
     subtitle?: ReactNode
   }
 >
 
 export function LayoutTitlePage({
-  customizationData,
   title,
   subtitle,
-  htmlTitle = typeof title === 'string' ? title : undefined,
 
   // div
   className,
   children,
   ...props
 }: LayoutTitlePageProps) {
+  const htmlTitle = typeof title === 'string' ? title : undefined
+
   return (
     <div
       {...props}

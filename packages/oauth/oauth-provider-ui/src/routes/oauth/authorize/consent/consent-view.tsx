@@ -5,8 +5,8 @@ import type { OAuthClientMetadata } from '@atproto/oauth-types'
 import {
   LayoutTitlePage,
   LayoutTitlePageProps,
-} from '../../../components/layouts/layout-title-page.tsx'
-import { Override } from '../../../lib/util.ts'
+} from '#/layouts/layout-title-page.tsx'
+import { Override } from '#/lib/util.ts'
 import { ConsentForm } from './consent-form.tsx'
 
 export type ConsentViewProps = Override<

@@ -1,13 +1,14 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { ReactNode, useCallback, useState } from 'react'
 import type { CustomizationData } from '@atproto/oauth-provider-api'
-import { WizardCard } from '../../../components/forms/wizard-card.tsx'
+import { WizardCard } from '#/components/forms/wizard-card.tsx'
+import { HelpCard } from '#/components/utils/help-card.tsx'
+import { useCustomizationData } from '#/contexts/customization.tsx'
 import {
   LayoutTitlePage,
   LayoutTitlePageProps,
-} from '../../../components/layouts/layout-title-page.tsx'
-import { HelpCard } from '../../../components/utils/help-card.tsx'
-import { Override } from '../../../lib/util.ts'
+} from '#/layouts/layout-title-page.tsx'
+import { Override } from '#/lib/util.ts'
 import {
   SignUpAccountForm,
   SignUpAccountFormOutput,
@@ -38,13 +39,6 @@ export type SignUpViewProps = Override<
 >
 
 export function SignUpView({
-  customizationData: {
-    availableUserDomains = [],
-    hcaptchaSiteKey = undefined,
-    inviteCodeRequired = true,
-    links,
-  } = {},
-
   onValidateNewHandle,
   onDone,
   onBack,
@@ -55,6 +49,12 @@ export function SignUpView({
   subtitle,
   ...props
 }: SignUpViewProps) {
+  const {
+    availableUserDomains = [],
+    hcaptchaSiteKey = undefined,
+    inviteCodeRequired = true,
+    links,
+  } = useCustomizationData()
   const { t } = useLingui()
   const [credentials, setCredentials] = useState<
     undefined | SignUpAccountFormOutput

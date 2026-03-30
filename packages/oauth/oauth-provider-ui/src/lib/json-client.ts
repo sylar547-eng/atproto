@@ -1,7 +1,6 @@
-// Using a type import to avoid bundling this lib
-import type { Json } from '@atproto-labs/fetch'
+export type JsonScalar = string | number | boolean | null
+export type Json = JsonScalar | Json[] | { [key: string]: undefined | Json }
 
-export { type Json }
 type Awaitable<T> = T | PromiseLike<T>
 
 export type Options = {

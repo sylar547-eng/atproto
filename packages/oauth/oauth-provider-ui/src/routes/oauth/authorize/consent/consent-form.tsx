@@ -1,20 +1,17 @@
 import type { PermissionSets } from '#/hydration-data.d.ts'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { ReactNode, useState } from 'react'
-import { ClientImage } from '#/components/utils/client-image.tsx'
-import { DescriptionCard } from '#/components/utils/description-card.tsx'
-import { ScopeDescription } from '#/components/utils/scope-description.tsx'
 import type { Account } from '@atproto/oauth-provider-api'
 import { AccountPermission } from '@atproto/oauth-scopes'
 import type { OAuthClientMetadata } from '@atproto/oauth-types'
-import { Button } from '../../../components/forms/button.tsx'
-import {
-  FormCard,
-  FormCardProps,
-} from '../../../components/forms/form-card.tsx'
-import { AccountIdentifier } from '../../../components/utils/account-identifier.tsx'
-import { ClientName } from '../../../components/utils/client-name.tsx'
-import { Override } from '../../../lib/util.ts'
+import { Button } from '#/components/forms/button.tsx'
+import { FormCard, FormCardProps } from '#/components/forms/form-card.tsx'
+import { AccountIdentifier } from '#/components/utils/account-identifier.tsx'
+import { ClientImage } from '#/components/utils/client-image.tsx'
+import { ClientName } from '#/components/utils/client-name.tsx'
+import { DescriptionCard } from '#/components/utils/description-card.tsx'
+import { ScopeDescription } from '#/components/utils/scope-description.tsx'
+import { Override } from '#/lib/util.ts'
 
 export type ConsentFormProps = Override<
   Omit<FormCardProps, 'onSubmit' | 'cancel' | 'actions' | 'children'>,
