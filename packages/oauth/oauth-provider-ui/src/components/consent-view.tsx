@@ -1,7 +1,7 @@
-import type { PermissionSets } from '#/hydration-data.d.ts'
 import { Trans } from '@lingui/react/macro'
 import type { Account } from '@atproto/oauth-provider-api'
 import type { OAuthClientMetadata } from '@atproto/oauth-types'
+import type { PermissionSets } from '#/hydration-data.d.ts'
 import { Override } from '#/lib/util.ts'
 import { ConsentForm } from './consent-form.tsx'
 import { LayoutTitle, LayoutTitleProps } from './layouts/layout-title.tsx'

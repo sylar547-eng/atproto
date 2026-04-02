@@ -1,6 +1,5 @@
 import './style.css'
 
-import type { HydrationData } from '#/hydration-data.d.ts'
 import { Trans } from '@lingui/react/macro'
 import { StrictMode, useCallback, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -11,6 +10,7 @@ import { LayoutWelcome } from '#/components/layouts/layout-welcome.tsx'
 import { ErrorCard } from '#/components/utils/error-card.tsx'
 import { CustomizationProvider } from '#/contexts/customization.tsx'
 import { SessionProvider, useSessionContext } from '#/contexts/session.tsx'
+import type { HydrationData } from '#/hydration-data.d.ts'
 import { LocaleProvider } from '#/locales/locale-provider.tsx'
 import { Authenticate } from '#/routes/authenticate.tsx'
 

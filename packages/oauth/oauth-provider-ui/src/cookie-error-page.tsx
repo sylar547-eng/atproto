@@ -1,6 +1,5 @@
 import './style.css'
 
-import type { HydrationData } from '#/hydration-data.d.ts'
 import { Trans } from '@lingui/react/macro'
 import { StrictMode, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -9,6 +8,7 @@ import { FormCard } from '#/components/forms/form-card.tsx'
 import { LayoutWelcome } from '#/components/layouts/layout-welcome.tsx'
 import { Admonition } from '#/components/utils/admonition.tsx'
 import { CustomizationProvider } from '#/contexts/customization.tsx'
+import type { HydrationData } from '#/hydration-data.d.ts'
 import { LocaleProvider } from '#/locales/locale-provider.tsx'
 
 const {
