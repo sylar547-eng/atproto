@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import {
+import type {
   AccountSessionsInput,
   ActiveAccountSession,
   RevokeAccountSessionInput,
@@ -9,15 +9,15 @@ import { useApi } from '#/contexts/session'
 export const accountSessionsQueryKey = ({ sub }: AccountSessionsInput) =>
   ['account-sessions', sub] as const
 
-export function useAccountSessionsQuery(input: AccountSessionsInput) {
+export function useAccountSessionsQuery({ sub }: AccountSessionsInput) {
   const api = useApi()
 
   return useQuery<ActiveAccountSession[]>({
     refetchOnWindowFocus: 'always',
     staleTime: 15e3, // 15s
-    queryKey: accountSessionsQueryKey(input),
+    queryKey: accountSessionsQueryKey({ sub }),
     queryFn: async (options) => {
-      return api.fetch('GET', '/account-sessions', input, options)
+      return api.fetch('GET', '/account-sessions', { sub }, options)
     },
   })
 }
@@ -27,11 +27,11 @@ export function useRevokeAccountSessionMutation() {
   const qc = useQueryClient()
 
   return useMutation({
-    async mutationFn(input: RevokeAccountSessionInput) {
-      return api.fetch('POST', '/revoke-account-session', input)
+    async mutationFn({ sub, deviceId }: RevokeAccountSessionInput) {
+      return api.fetch('POST', '/revoke-account-session', { sub, deviceId })
     },
-    onSuccess(_, input) {
-      qc.invalidateQueries({ queryKey: accountSessionsQueryKey(input) })
+    onSuccess(_, { sub }) {
+      qc.invalidateQueries({ queryKey: accountSessionsQueryKey({ sub }) })
     },
   })
 }

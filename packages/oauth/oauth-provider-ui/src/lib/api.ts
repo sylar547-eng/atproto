@@ -1,9 +1,4 @@
-import {
-  API_ENDPOINT_PREFIX,
-  ApiEndpoints,
-  CSRF_COOKIE_NAME,
-  CSRF_HEADER_NAME,
-} from '@atproto/oauth-provider-api'
+import type { ApiEndpoints } from '@atproto/oauth-provider-api'
 import { readCookie } from './cookies.ts'
 import {
   JsonClient,
@@ -12,6 +7,10 @@ import {
 } from './json-client.ts'
 
 export type { Options } from './json-client.ts'
+const CSRF_COOKIE_NAME = 'csrf-token'
+const CSRF_HEADER_NAME = 'x-csrf-token'
+
+const API_ENDPOINT_PREFIX = '/@atproto/oauth-provider/~api'
 
 export class Api extends JsonClient<ApiEndpoints> {
   constructor() {

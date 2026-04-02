@@ -1,5 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
-import { ActiveOAuthSession } from '@atproto/oauth-provider-api'
+import type { ActiveOAuthSession } from '@atproto/oauth-provider-api'
 import { Button } from '#/components/forms/button'
 import { Admonition } from '#/components/utils/admonition.tsx'
 import { DescriptionCard } from '#/components/utils/description-card'

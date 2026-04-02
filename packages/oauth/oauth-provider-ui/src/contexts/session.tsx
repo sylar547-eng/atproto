@@ -11,12 +11,12 @@ import type {
   Account,
   ConfirmResetPasswordInput,
   InitiatePasswordResetInput,
+  Session,
   SignInInput,
   SignOutInput,
   SignUpInput,
   VerifyHandleAvailabilityInput,
 } from '@atproto/oauth-provider-api'
-import { Session } from '@atproto/oauth-provider-api'
 import { Api, UnknownRequestUriError } from '#/lib/api.ts'
 import { upsert } from '#/lib/util.ts'
 import { useCurrentLocale } from '#/locales/locale-provider'

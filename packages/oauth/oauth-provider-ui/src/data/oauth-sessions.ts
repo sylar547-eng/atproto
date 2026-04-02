@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import {
+import type {
   ActiveOAuthSession,
   OAuthSessionsInput,
   RevokeOAuthSessionInput,
@@ -9,14 +9,14 @@ import { useApi } from '#/contexts/session.tsx'
 export const oauthSessionsQueryKey = ({ sub }: OAuthSessionsInput) =>
   ['oauth-sessions', sub] as const
 
-export function useOAuthSessionsQuery(input: OAuthSessionsInput) {
+export function useOAuthSessionsQuery({ sub }: OAuthSessionsInput) {
   const api = useApi()
   return useQuery<ActiveOAuthSession[]>({
     refetchOnWindowFocus: 'always',
     staleTime: 15e3, // 15s
-    queryKey: oauthSessionsQueryKey(input),
+    queryKey: oauthSessionsQueryKey({ sub }),
     queryFn: async (options) => {
-      return await api.fetch('GET', '/oauth-sessions', input, options)
+      return await api.fetch('GET', '/oauth-sessions', { sub }, options)
     },
   })
 }
@@ -26,14 +26,14 @@ export function useRevokeOAuthSessionMutation() {
   const qc = useQueryClient()
 
   return useMutation({
-    async mutationFn(input: RevokeOAuthSessionInput) {
-      await api.fetch('POST', '/revoke-oauth-session', input)
+    async mutationFn({ sub, tokenId }: RevokeOAuthSessionInput) {
+      await api.fetch('POST', '/revoke-oauth-session', { sub, tokenId })
     },
-    onError(error, input) {
-      qc.invalidateQueries({ queryKey: oauthSessionsQueryKey(input) })
+    onError(error, { sub }) {
+      qc.invalidateQueries({ queryKey: oauthSessionsQueryKey({ sub }) })
     },
-    onSuccess(_, input) {
-      qc.invalidateQueries({ queryKey: oauthSessionsQueryKey(input) })
+    onSuccess(_, { sub }) {
+      qc.invalidateQueries({ queryKey: oauthSessionsQueryKey({ sub }) })
     },
   })
 }

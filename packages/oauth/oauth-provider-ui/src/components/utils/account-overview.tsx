@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { JSX, ReactNode } from 'react'
-import { Account } from '@atproto/oauth-provider-api'
+import type { Account } from '@atproto/oauth-provider-api'
 import { Override } from '#/lib/util.ts'
 import { AccountIdentifier } from './account-identifier.tsx'
 import { AccountImage } from './account-image.tsx'
