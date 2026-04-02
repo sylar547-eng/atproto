@@ -1,6 +1,5 @@
 import './style.css'
 
-import type { HydrationData } from '#/hydration-data.d.ts'
 import { Trans } from '@lingui/react/macro'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
@@ -19,6 +18,7 @@ import {
 import { CustomizationProvider } from '#/contexts/customization.tsx'
 import { NotificationsProvider } from '#/contexts/notifications.tsx'
 import { SessionProvider } from '#/contexts/session'
+import type { HydrationData } from '#/hydration-data.d.ts'
 import { createLayoutRoute } from '#/lib/layout-route.tsx'
 import { LocaleProvider } from '#/locales/locale-provider.tsx'
 import { Page as AccountDevicesPage } from '#/routes/account/devices/page.tsx'
@@ -74,7 +74,7 @@ const childRoutes = createLayoutRoute(
     '/branding': {
       icon: ShieldIcon,
       position: 40,
-      name: () => <Trans>Branding</Trans>,
+      name: () => 'Branding',
       component: Palette,
     },
   },

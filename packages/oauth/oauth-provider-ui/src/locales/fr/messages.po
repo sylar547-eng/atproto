@@ -13,9 +13,37 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:221
+#: src/hooks/use-date-ago.ts:35
+msgid "{deltaDays} days ago"
+msgstr "il y a {deltaDays} jours"
+
+#: src/hooks/use-date-ago.ts:27
+msgid "{deltaHours} hours ago"
+msgstr "il y a {deltaHours} heures"
+
+#: src/hooks/use-date-ago.ts:19
+msgid "{deltaMinutes} minutes ago"
+msgstr "il y a {deltaMinutes} minutes"
+
+#: src/components/layouts/layout-app.tsx:31
+msgid "<0>{name}</0> Account"
+msgstr "<0>{name}</0> Compte"
+
+#: src/hooks/use-date-ago.ts:24
+msgid "1 hour ago"
+msgstr "il y a 1 heure"
+
+#: src/hooks/use-date-ago.ts:16
+msgid "1 minute ago"
+msgstr "il y a 1 minute"
+
+#: src/components/sign-in-form.tsx:221
 msgid "2FA Confirmation"
 msgstr "Confirmation 2FA"
+
+#: src/hooks/use-oauth-client-name.ts:18
+msgid "A local app"
+msgstr "Une application locale"
 
 #: src/components/utils/error-message.tsx:27
 msgid "A second authentication factor is required"
@@ -29,7 +57,35 @@ msgstr "Un service contrôlé par <0>{domain}</0>"
 msgid "Account"
 msgstr "Compte utilisateur"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:71
+#: src/components/utils/account-image.tsx:34
+msgid "Account avatar"
+msgstr "Avatar du compte"
+
+#: src/components/utils/account-identifier.tsx:21
+msgid "Account identifier"
+msgstr "Identifiant de compte"
+
+#: src/components/utils/account-name.tsx:22
+msgid "Account name"
+msgstr "Nom du compte"
+
+#: src/routes/account/layout.tsx:45
+msgid "Account navigation"
+msgstr "Menu de navigation du compte"
+
+#: src/components/utils/account-selector.tsx:39
+msgid "Account overview"
+msgstr "Aperçu du compte"
+
+#: src/components/utils/account-selector.tsx:24
+msgid "Account selector"
+msgstr "Sélecteur de compte"
+
+#: src/components/utils/account-selector.tsx:86
+msgid "Add another account"
+msgstr "Ajouter un autre compte"
+
+#: src/components/reset-password-view.tsx:67
 msgid "Already have a code?"
 msgstr "Vous avez déjà un code ?"
 
@@ -41,7 +97,7 @@ msgstr "Une application sur votre appareil"
 msgid "An unknown error occurred"
 msgstr "Une erreur inconnue s'est produite"
 
-#: src/views/authorize/sign-in/sign-in-picker.tsx:113
+#: src/components/sign-in-picker.tsx:86
 msgid "Another account"
 msgstr "Un autre compte"
 
@@ -57,32 +113,38 @@ msgstr "N'importe quelle action"
 msgid "Any service"
 msgstr "N'importe quel service"
 
-#: src/views/authorize/welcome/welcome-view.tsx:28
+#: src/account-page.tsx:54
+msgid "Applications"
+msgstr "Applications"
+
+#: src/components/welcome-view.tsx:25
 #: src/components/utils/scope-description.tsx:455
 #: src/components/utils/scope-description.tsx:475
 msgid "Authenticate"
 msgstr "Authentification"
 
-#: src/views/authorize/consent/consent-view.tsx:60
-#: src/views/authorize/consent/consent-form.tsx:105
-#: src/views/authorize/consent/consent-form.tsx:174
+#: src/components/consent-view.tsx:40
+#: src/components/consent-form.tsx:102
+#: src/components/consent-form.tsx:173
 msgid "Authorize"
 msgstr "Authoriser l'accès"
 
-#: src/views/authorize/sign-in/sign-in-picker.tsx:79
-msgid "Avatar"
-msgstr "Photo de profile"
+#. placeholder {0}: i18n.date(createdAt, { year: 'numeric', month: 'short', day: 'numeric', })
+#: src/routes/account/oauth/page.tsx:128
+msgctxt "app list"
+msgid "Authorized on {0}"
+msgstr "Authorisé le {0}"
 
-#: src/views/authorize/sign-in/sign-in-picker.tsx:59
-#: src/views/authorize/sign-in/sign-in-form.tsx:132
-#: src/views/authorize/reset-password/reset-password-view.tsx:65
-#: src/views/authorize/reset-password/reset-password-view.tsx:95
-#: src/views/authorize/consent/consent-form.tsx:99
+#: src/components/sign-in-picker.tsx:54
+#: src/components/sign-in-form.tsx:132
+#: src/components/reset-password-view.tsx:61
+#: src/components/reset-password-view.tsx:91
+#: src/components/consent-form.tsx:96
 #: src/components/forms/wizard-card.tsx:93
 msgid "Back"
 msgstr "Retour"
 
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:152
+#: src/components/sign-up-handle-form.tsx:152
 msgid "Between {minLength} and {maxLength} characters"
 msgstr "Entre {minLength} et {maxLength} caractères"
 
@@ -99,13 +161,13 @@ msgid "Bluesky Chat services"
 msgstr "Services de discussion de Bluesky"
 
 #. placeholder {0}: consentLabel || <Trans>Authorize</Trans>
-#: src/views/authorize/consent/consent-form.tsx:173
+#: src/components/consent-form.tsx:172
 msgid "By clicking <0>{0}</0>, you will grant this application access to your account in accordance with its <1>terms of service</1> and <2>privacy policy</2>."
 msgstr "En cliquant sur <0>{0}</0>, vous accorderez à cette application l'accès à votre compte conformément à ses <1>conditions d'utilisation</1> et à sa <2>politique de confidentialité</2>."
 
 #. placeholder {0}: tosLink ? ( <LinkAnchor className="text-primary underline" link={tosLink}> <Trans>Terms of Service</Trans> </LinkAnchor> ) : ( <Trans>Terms of Service</Trans> )
 #. placeholder {1}: ppLink ? ( <LinkAnchor className="text-primary underline" link={ppLink}> <Trans>Privacy Policy</Trans> </LinkAnchor> ) : ( <Trans>Privacy Policy</Trans> )
-#: src/views/authorize/sign-up/sign-up-disclaimer.tsx:30
+#: src/components/sign-up-disclaimer.tsx:30
 msgid "By creating an account you agree to the {0} and the {1} of this service."
 msgstr "En créant un compte, vous acceptez les {0} et la {1} de ce service."
 
@@ -114,8 +176,8 @@ msgctxt "RPC lxm"
 msgid "Call"
 msgstr "Appeler"
 
-#: src/views/authorize/authorize-view.tsx:176
-#: src/views/authorize/welcome/welcome-view.tsx:51
+#: src/routes/authenticate.tsx:132
+#: src/components/welcome-view.tsx:48
 #: src/components/forms/form-card-async.tsx:85
 msgid "Cancel"
 msgstr "Annuler"
@@ -124,25 +186,33 @@ msgstr "Annuler"
 msgid "Change your <0>@handle</0>"
 msgstr "Modifier votre <0>@pseudo</0>"
 
+#: src/account-page.tsx:71
+msgid "Change your account password"
+msgstr "Changer le mot de passe de votre compte"
+
 #: src/components/utils/scope-description.tsx:391
 msgid "Chat"
 msgstr "Discussions"
 
 #. placeholder {0}: secondFactor.hint
-#: src/views/authorize/sign-in/sign-in-form.tsx:234
+#: src/components/sign-in-form.tsx:234
 msgid "Check your {0} email for a login code and enter it here."
 msgstr "Vérifiez vos emails {0} pour un code de connexion et saisissez-le ici."
 
-#: src/views/authorize/sign-up/sign-up-view.tsx:99
+#: src/components/sign-up-view.tsx:96
 msgid "Choose a username"
 msgstr "Choisissez un nom d'utilisateur"
+
+#: src/components/utils/account-selector.tsx:90
+msgid "Close account selector"
+msgstr "Fermer le sélecteur de compte"
 
 #: src/components/utils/error-card.tsx:76
 msgid "Code"
 msgstr "Code"
 
-#: src/components/utils/description-card.tsx:74
-#: src/components/utils/description-card.tsx:76
+#: src/components/utils/description-card.tsx:78
+#: src/components/utils/description-card.tsx:80
 msgid "Collapse details"
 msgstr "Réduire les détails"
 
@@ -150,24 +220,24 @@ msgstr "Réduire les détails"
 msgid "Collection"
 msgstr "Collection"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:139
+#: src/components/sign-in-form.tsx:139
 msgctxt "verb"
 msgid "Confirm"
 msgstr "Confirmer"
 
-#: src/views/authorize/sign-in/sign-in-view.tsx:69
+#: src/components/sign-in-view.tsx:67
 msgid "Confirm your password to continue"
 msgstr "Confirmez votre mot de passe pour continuer"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:225
+#: src/components/sign-in-form.tsx:225
 msgid "Confirmation code"
 msgstr "Code de confirmation"
 
-#: src/views/error/cookie-error-view.tsx:34
+#: src/cookie-error-page.tsx:42
 msgid "Continue"
 msgstr "Continuer"
 
-#: src/views/error/cookie-error-view.tsx:30
+#: src/cookie-error-page.tsx:36
 msgid "Cookie Error"
 msgstr "Erreur de cookies"
 
@@ -175,11 +245,11 @@ msgstr "Erreur de cookies"
 msgid "Create"
 msgstr "Créer"
 
-#: src/views/authorize/welcome/welcome-view.tsx:35
+#: src/components/welcome-view.tsx:32
 msgid "Create a new account"
 msgstr "Créer un nouveau compte"
 
-#: src/views/authorize/sign-up/sign-up-view.tsx:82
+#: src/components/sign-up-view.tsx:79
 msgid "Create Account"
 msgstr "Créer un compte"
 
@@ -191,7 +261,7 @@ msgstr "Créer, modifier et supprimer tout contenu public"
 msgid "Delete"
 msgstr "Supprimer"
 
-#: src/views/authorize/consent/consent-form.tsx:109
+#: src/components/consent-form.tsx:106
 msgid "Deny access"
 msgstr "Refuser l'accès"
 
@@ -199,13 +269,17 @@ msgstr "Refuser l'accès"
 msgid "Description"
 msgstr "Description"
 
-#: src/views/authorize/sign-up/sign-up-account-form.tsx:114
+#: src/account-page.tsx:63
+msgid "Devices"
+msgstr ""
+
+#: src/components/sign-up-account-form.tsx:114
 #: src/components/utils/scope-description.tsx:239
 msgid "Email"
 msgstr "Email"
 
-#: src/views/authorize/reset-password/reset-password-request-form.tsx:55
-#: src/views/authorize/reset-password/reset-password-request-form.tsx:60
+#: src/components/reset-password-request-form.tsx:55
+#: src/components/reset-password-request-form.tsx:60
 #: src/components/forms/input-email-address.tsx:51
 msgid "Email address"
 msgstr "Adresse email"
@@ -214,15 +288,15 @@ msgstr "Adresse email"
 msgid "Enter a password"
 msgstr "Saisissez un mot de passe"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:85
+#: src/components/reset-password-view.tsx:81
 msgid "Enter the code you received to reset your password."
 msgstr "Saisissez le code que vous avez reçu pour réinitialiser votre mot de passe."
 
-#: src/views/authorize/reset-password/reset-password-request-form.tsx:70
+#: src/components/reset-password-request-form.tsx:70
 msgid "Enter the email you used to create your account. We'll send you a \"reset code\" so you can set a new password."
 msgstr "Saisissez l'email que vous avez utilisé pour créer votre compte. Nous vous enverrons un \"code de réinitialisation\" pour que vous puissiez définir un nouveau mot de passe."
 
-#: src/views/authorize/reset-password/reset-password-request-form.tsx:58
+#: src/components/reset-password-request-form.tsx:58
 msgid "Enter your email address"
 msgstr "Saisissez votre adresse email"
 
@@ -230,25 +304,27 @@ msgstr "Saisissez votre adresse email"
 msgid "Enter your new password"
 msgstr "Saisissez votre nouveau mot de passe"
 
-#: src/views/authorize/sign-in/sign-in-view.tsx:90
+#: src/components/sign-in-view.tsx:88
 msgid "Enter your password"
 msgstr "Saisissez votre mot de passe"
 
-#: src/views/authorize/sign-in/sign-in-view.tsx:109
-#: src/views/authorize/sign-in/sign-in-view.tsx:126
+#: src/components/sign-in-view.tsx:107
+#: src/components/sign-in-view.tsx:124
 msgid "Enter your username and password"
 msgstr "Saisissez votre nom d'utilisateur et votre mot de passe"
 
-#: src/views/error/error-view.tsx:28
+#: src/error-page.tsx:24
+#: src/authorization-page.tsx:49
+#: src/account-page.tsx:103
 msgid "Error"
 msgstr "Erreur"
 
-#: src/views/authorize/sign-up/sign-up-account-form.tsx:102
+#: src/components/sign-up-account-form.tsx:102
 msgid "example-com-xxxxx-xxxxx"
 msgstr "exemple-com-xxxxx-xxxxx"
 
-#: src/components/utils/description-card.tsx:74
-#: src/components/utils/description-card.tsx:76
+#: src/components/utils/description-card.tsx:78
+#: src/components/utils/description-card.tsx:80
 msgid "Expand details"
 msgstr "Développer les détails"
 
@@ -256,16 +332,32 @@ msgstr "Développer les détails"
 msgid "Extra"
 msgstr "Extra"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:53
+#: src/routes/account/oauth/page.tsx:37
+msgid "Failed to load connected apps"
+msgstr "Échec du chargement des applications connectées"
+
+#: src/routes/account/devices/page.tsx:34
+msgid "Failed to load devices"
+msgstr "Échec du chargement des appareils"
+
+#: src/routes/account/devices/page.tsx:81
+msgid "Failed to remove device"
+msgstr "Échec de la suppression de l'appareil"
+
+#: src/routes/account/oauth/page.tsx:100
+msgid "Failed to revoke access"
+msgstr "Échec de la révocation de l'accès"
+
+#: src/components/reset-password-view.tsx:49
 msgid "Forgot Password"
 msgstr "Mot de passe oublié"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:189
+#: src/components/sign-in-form.tsx:189
 msgid "Forgot?"
 msgstr "Oublié ?"
 
 #. placeholder {0}: account.preferred_username || account.email || account.sub
-#: src/views/authorize/consent/consent-view.tsx:45
+#: src/components/consent-view.tsx:42
 msgid "Grant access to your <0>{0}</0> account"
 msgstr "Accorder l'accès à votre compte <0>{0}</0>"
 
@@ -277,12 +369,14 @@ msgstr "Vous rencontrez des difficultés ? <0>Contactez le support</0>"
 msgid "Hide"
 msgstr "Cacher"
 
+#: src/account-page.tsx:48
 #: src/components/utils/link-title.tsx:17
+#: src/components/utils/external-link-title.tsx:15
+#: src/components/layouts/layout-app.tsx:23
 msgid "Home"
 msgstr "Accueil"
 
-#: src/views/authorize/sign-in/sign-in-picker.tsx:91
-#: src/views/authorize/sign-in/sign-in-form.tsx:146
+#: src/components/sign-in-form.tsx:146
 msgid "Identifier"
 msgstr "Identifiant"
 
@@ -290,37 +384,56 @@ msgstr "Identifiant"
 msgid "Identity"
 msgstr "Identité"
 
-#: src/locales/locale-selector.tsx:46
+#: src/locales/locale-selector.tsx:47
 msgid "Interface language selector"
 msgstr "Sélecteur de langue"
 
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:286
+#: src/components/sign-up-handle-form.tsx:286
 msgid "Invalid"
 msgstr "Invalide"
 
-#: src/views/authorize/sign-up/sign-up-account-form.tsx:96
-#: src/views/authorize/sign-up/sign-up-account-form.tsx:101
+#: src/components/sign-up-account-form.tsx:96
+#: src/components/sign-up-account-form.tsx:101
 msgid "Invite code"
 msgstr "Code d'invitation"
 
+#: src/routes/account/oauth/page.tsx:51
+msgid "It appears that you haven’t used this account to sign in to any apps yet."
+msgstr "Il semble que vous n'ayez pas encore utilisé ce compte pour vous connecter à des applications."
+
 #. placeholder {0}: url.hostname
-#: src/views/error/cookie-error-view.tsx:40
+#: src/cookie-error-page.tsx:50
 msgid "It seems that your browser is not accepting cookies. Press \"Continue\" to try again. If the error persists, please ensure that your privacy settings allow cookies for the \"{0}\" website."
 msgstr "Il semble que votre navigateur n'accepte pas les cookies. Appuyez sur \"Continuer\" pour réessayer. Si l'erreur persiste, veuillez vous assurer que vos paramètres de confidentialité autorisent les cookies pour le site \"{0}\"."
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:55
+#: src/hooks/use-date-ago.ts:11
+msgid "just now"
+msgstr "à l'instant"
+
+#: src/routes/account/oauth/page.tsx:137
+msgctxt "app list"
+msgid "Last accessed {lastUsedAgo}"
+msgstr "Dernier accès {lastUsedAgo}"
+
+#: src/routes/account/devices/page.tsx:97
+msgctxt "device list"
+msgid "Last seen {lastUsedAgo}"
+msgstr "Dernière connexion {lastUsedAgo}"
+
+#: src/components/reset-password-view.tsx:51
 msgid "Let's get your password reset!"
 msgstr "Réinitialisons votre mot de passe !"
 
-#: src/views/authorize/authorize-view.tsx:215
+#: src/authorization-page.tsx:128
 msgid "Login complete"
 msgstr "Connexion terminée"
 
-#: src/views/authorize/sign-in/sign-in-picker.tsx:107
+#: src/components/sign-in-picker.tsx:80
 msgid "Login to account that is not listed"
 msgstr "Se connecter à un compte qui n'est pas listé"
 
 #: src/components/layouts/layout-welcome.tsx:48
+#: src/components/layouts/layout-app.tsx:28
 msgid "Logo"
 msgstr "Logo"
 
@@ -328,13 +441,29 @@ msgstr "Logo"
 msgid "Looks like {example}"
 msgstr "Ressemble à {example}"
 
+#: src/routes/account/devices/page.tsx:48
+msgid "Looks like you aren't logged in on any other devices."
+msgstr "Il semble que vous ne soyez connecté sur aucun autre appareil."
+
+#: src/hooks/use-oauth-client-identifier.ts:15
+msgid "loopback"
+msgstr "loopback"
+
 #: src/components/forms/button-toggle-visibility.tsx:34
 msgid "Make visible"
 msgstr "Rendre visible"
 
+#: src/account-page.tsx:56
+msgid "Manage applications that have access to your account"
+msgstr "Gérer les applications qui ont accès à votre compte"
+
 #: src/components/utils/scope-description.tsx:427
 msgid "Manage your <0>full identity</0> including your <1>@handle</1>"
 msgstr "Gérer votre <0>identité complète</0> y compris votre <1>@pseudo</1>"
+
+#: src/account-page.tsx:64
+msgid "Manage your active sessions"
+msgstr "Gérer vos sessions actives"
 
 #: src/components/utils/scope-description.tsx:362
 msgid "Manage your profile, posts, likes and follows"
@@ -352,30 +481,35 @@ msgstr "Manquant"
 msgid "Moderate"
 msgstr "Modéré"
 
-#: src/views/authorize/sign-in/sign-in-picker.tsx:84
-msgid "Name"
-msgstr "Nom"
-
-#: src/views/authorize/reset-password/reset-password-confirm-form.tsx:74
+#: src/components/reset-password-confirm-form.tsx:74
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:60
-#: src/views/authorize/reset-password/reset-password-view.tsx:90
+#: src/components/reset-password-view.tsx:56
+#: src/components/reset-password-view.tsx:86
 #: src/components/forms/wizard-card.tsx:96
 msgid "Next"
 msgstr "Suivant"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:119
+#: src/routes/account/oauth/page.tsx:50
+msgid "No connected apps"
+msgstr "Aucune application connectée"
+
+#: src/routes/account/devices/page.tsx:47
+msgid "No devices"
+msgstr "Aucun appareil"
+
+#: src/components/reset-password-view.tsx:115
 msgid "Okay"
 msgstr "OK"
 
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:157
+#: src/components/sign-up-handle-form.tsx:157
 msgid "Only letters, numbers, and hyphens"
 msgstr "Uniquement des lettres, des chiffres et des traits d'union"
 
-#: src/views/authorize/sign-up/sign-up-account-form.tsx:128
-#: src/views/authorize/sign-in/sign-in-form.tsx:170
+#: src/account-page.tsx:70
+#: src/components/sign-up-account-form.tsx:128
+#: src/components/sign-in-form.tsx:170
 #: src/components/forms/input-password.tsx:53
 msgid "Password"
 msgstr "Mot de passe"
@@ -388,11 +522,11 @@ msgstr "Complexité du mot de passe"
 msgid "Password strength indicator"
 msgstr "Indicateur de complexité du mot de passe"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:106
+#: src/components/reset-password-view.tsx:102
 msgid "Password Updated"
 msgstr "Mot de passe mis à jour"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:113
+#: src/components/reset-password-view.tsx:109
 msgid "Password updated!"
 msgstr "Mot de passe mis à jour !"
 
@@ -408,13 +542,14 @@ msgstr "Effectuer des actions en votre nom"
 msgid "Perform authenticated actions towards <0>any service</0> on your behalf"
 msgstr "Effectuer des actions authentifiées vers <0>n'importe quel service</0> en votre nom"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:201
+#: src/components/sign-in-form.tsx:201
 msgid "Please verify the domain name of the website before entering your password. Never enter your password on a domain you do not trust."
 msgstr "Veuillez vérifier le nom de domaine du site web avant de saisir votre mot de passe. N'entrez jamais votre mot de passe sur un domaine auquel vous ne faites pas confiance."
 
-#: src/views/authorize/sign-up/sign-up-disclaimer.tsx:42
-#: src/views/authorize/sign-up/sign-up-disclaimer.tsx:45
+#: src/components/sign-up-disclaimer.tsx:42
+#: src/components/sign-up-disclaimer.tsx:45
 #: src/components/utils/link-title.tsx:18
+#: src/components/utils/external-link-title.tsx:16
 msgid "Privacy Policy"
 msgstr "Politique de Confidentialité"
 
@@ -434,8 +569,8 @@ msgstr "Lire et mettre à jour l'adresse e-mail de votre compte"
 msgid "Read your account's email address"
 msgstr "Lire l'adresse e-mail de votre compte"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:209
-#: src/views/authorize/sign-in/sign-in-form.tsx:214
+#: src/components/sign-in-form.tsx:209
+#: src/components/sign-in-form.tsx:214
 msgid "Remember this account on this device"
 msgstr "Se souvenir de ce compte sur cet appareil"
 
@@ -444,48 +579,71 @@ msgstr "Se souvenir de ce compte sur cet appareil"
 msgid "Repository"
 msgstr "Données publiques"
 
-#: src/views/authorize/reset-password/reset-password-confirm-form.tsx:59
+#: src/components/reset-password-confirm-form.tsx:59
 msgid "Reset code"
 msgstr "Code de réinitialisation"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:82
+#: src/components/reset-password-view.tsx:78
 msgid "Reset Password"
 msgstr "Réinitialiser le mot de passe"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:187
+#: src/components/sign-in-form.tsx:187
 msgid "Reset your password"
 msgstr "Réinitialisez votre mot de passe"
 
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:196
+#: src/routes/account/oauth/page.tsx:117
+msgid "Revoke access"
+msgstr "Révoquer l'accès"
+
+#. placeholder {0}: clientName || friendlyClientId
+#: src/routes/account/oauth/page.tsx:118
+msgid "Revoke access for {0}"
+msgstr "Révoquer l'accès pour {0}"
+
+#: src/components/sign-up-handle-form.tsx:196
 msgid "Select domain"
 msgstr "Sélectionner le domaine"
 
-#: src/views/authorize/sign-in/sign-in-view.tsx:141
+#: src/components/sign-in-view.tsx:139
 msgid "Select from an existing account"
 msgstr "Sélectionner un compte"
 
-#: src/views/authorize/welcome/welcome-view.tsx:45
-#: src/views/authorize/sign-in/sign-in-form.tsx:141
+#: src/components/welcome-view.tsx:42
+#: src/components/sign-in-form.tsx:141
 msgctxt "verb"
 msgid "Sign in"
 msgstr "Se connecter"
 
-#: src/views/authorize/sign-in/sign-in-view.tsx:52
+#: src/components/sign-in-view.tsx:50
 msgctxt "noun"
 msgid "Sign in"
 msgstr "Connexion"
 
-#. placeholder {0}: account.name
-#: src/views/authorize/sign-in/sign-in-picker.tsx:78
+#. placeholder {0}: session.account.name ?? accountHandle(session.account) ?? session.account.sub
+#: src/components/sign-in-picker.tsx:68
 msgid "Sign in as {0}"
 msgstr "Se connecter en tant que {0}"
 
-#: src/views/authorize/sign-in/sign-in-picker.tsx:64
+#: src/components/sign-in-picker.tsx:59
 msgid "Sign in as..."
 msgstr "Se connecter en tant que..."
 
-#: src/views/authorize/sign-up/sign-up-view.tsx:88
-#: src/views/authorize/sign-in/sign-in-picker.tsx:53
+#: src/routes/account/devices/page.tsx:117
+msgctxt "device list"
+msgid "Sign out"
+msgstr "Déconnecter"
+
+#: src/components/utils/account-selector.tsx:46
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#. placeholder {0}: account.preferred_username || account.email || account.name || account.sub
+#: src/components/utils/account-selector.tsx:60
+msgid "Sign out of {0} on this device"
+msgstr "Se déconnecter de {0} sur cet appareil"
+
+#: src/components/sign-up-view.tsx:85
+#: src/components/sign-in-picker.tsx:48
 msgid "Sign up"
 msgstr "S'inscrire"
 
@@ -501,11 +659,20 @@ msgstr "Fort"
 msgid "Submit"
 msgstr "Soumettre"
 
+#: src/routes/account/devices/page.tsx:75
+msgid "Successfully removed device"
+msgstr "Appareil supprimé avec succès"
+
+#: src/routes/account/oauth/page.tsx:93
+msgid "Successfully revoked access"
+msgstr "Accès révoqué avec succès"
+
 #: src/components/utils/link-title.tsx:20
+#: src/components/utils/external-link-title.tsx:18
 msgid "Support"
 msgstr "Support"
 
-#: src/views/authorize/consent/consent-form.tsx:142
+#: src/components/consent-form.tsx:141
 msgid "Technical details"
 msgstr "Détails techniques"
 
@@ -513,9 +680,10 @@ msgstr "Détails techniques"
 msgid "Temporarily activate or deactivate your account"
 msgstr "Activer ou désactiver temporairement votre compte"
 
-#: src/views/authorize/sign-up/sign-up-disclaimer.tsx:34
-#: src/views/authorize/sign-up/sign-up-disclaimer.tsx:37
+#: src/components/sign-up-disclaimer.tsx:34
+#: src/components/sign-up-disclaimer.tsx:37
 #: src/components/utils/link-title.tsx:19
+#: src/components/utils/external-link-title.tsx:17
 msgid "Terms of Service"
 msgstr "Conditions d'Utilisation"
 
@@ -565,13 +733,18 @@ msgstr "Le pseudonyme est invalide"
 msgid "The invite code is not valid"
 msgstr "Le code d'invitation n'est pas valide"
 
-#: src/views/authorize/consent/consent-form.tsx:147
+#: src/components/consent-form.tsx:146
 msgid "This application is requesting the following list of technical permissions, summarized hereafter:"
 msgstr "Cette application demande la liste suivante de permissions techniques, résumées ci-après :"
 
 #: src/components/utils/error-message.tsx:77
 msgid "This authorization request has been denied. Please try again."
 msgstr "Cette demande d'autorisation a été refusée. Veuillez réessayer."
+
+#: src/routes/account/devices/page.tsx:107
+msgctxt "device list"
+msgid "This device"
+msgstr "Cet appareil"
 
 #: src/components/utils/error-message.tsx:57
 msgid "This email is already used"
@@ -580,6 +753,14 @@ msgstr "Cet email est déjà utilisé"
 #: src/components/utils/error-message.tsx:48
 msgid "This handle is reserved"
 msgstr "Ce pseudonyme est réservé"
+
+#: src/routes/account/oauth/page.tsx:27
+msgid "This is a list of all the applications you have authorized to access your account."
+msgstr "Voici une liste de toutes les applications que vous avez autorisées à accéder à votre compte."
+
+#: src/routes/account/devices/page.tsx:22
+msgid "This is a list of all the devices you have used to sign in to your account. New apps can be authorized from any of these devices. If you believe that your account has been compromised, we recommend that you revoke access to all devices."
+msgstr "Voici une liste de tous les appareils que vous avez utilisés pour vous connecter à votre compte. De nouvelles applications peuvent être autorisées à partir de n'importe lequel de ces appareils. Si vous pensez que votre compte a été compromis, nous vous recommandons de révoquer l'accès à tous les appareils."
 
 #: src/components/utils/error-message.tsx:64
 msgid "This sign-in session has expired"
@@ -590,13 +771,18 @@ msgctxt "RPC aud"
 msgid "Towards"
 msgstr "Auprès de"
 
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:166
+#: src/components/sign-up-handle-form.tsx:166
 msgid "Type your desired username"
 msgstr "Saisissez le nom d'utilisateur souhaité"
 
 #: src/components/utils/error-message.tsx:84
 msgid "Unexpected server response"
 msgstr "Réponse inattendue du serveur"
+
+#: src/routes/account/devices/page.tsx:92
+msgctxt "device list"
+msgid "Unknown user agent"
+msgstr "Agent utilisateur inconnu"
 
 #: src/components/utils/scope-description.tsx:712
 msgid "Update"
@@ -606,31 +792,31 @@ msgstr "Modifier"
 msgid "Upload files"
 msgstr "Envoyer des fichiers"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:151
+#: src/components/sign-in-form.tsx:151
 msgid "Username or email address"
 msgstr "Nom d'utilisateur ou adresse email"
 
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:281
+#: src/components/sign-up-handle-form.tsx:281
 msgid "Valid"
 msgstr "Valide"
 
-#: src/views/authorize/sign-up/sign-up-view.tsx:140
+#: src/components/sign-up-view.tsx:137
 msgid "Verify you are human"
 msgstr "Vérifiez que vous êtes humain"
 
-#: src/views/authorize/consent/consent-form.tsx:136
+#: src/components/consent-form.tsx:134
 msgid "wants to access your <0/> account"
 msgstr "veut accéder à votre compte <0/>"
 
-#: src/views/authorize/consent/consent-form.tsx:131
+#: src/components/consent-form.tsx:128
 msgid "wants to uniquely identify you through your <0/> account"
 msgstr "veut vous identifier de manière unique via votre compte <0/>"
 
-#: src/views/authorize/sign-in/sign-in-form.tsx:200
+#: src/components/sign-in-form.tsx:200
 msgid "Warning"
 msgstr "Avertissement"
 
-#: src/views/authorize/sign-up/sign-up-view.tsx:84
+#: src/components/sign-up-view.tsx:81
 msgid "We're so excited to have you join us!"
 msgstr "Nous sommes ravis de vous accueillir parmi nous !"
 
@@ -642,32 +828,40 @@ msgstr "Faible"
 msgid "Wrong identifier or password"
 msgstr "Identifiant ou mot de passe incorrect"
 
-#: src/views/authorize/authorize-view.tsx:216
+#: src/hooks/use-date-ago.ts:31
+msgid "yesterday"
+msgstr "hier"
+
+#: src/authorization-page.tsx:129
 msgid "You are being redirected..."
 msgstr "Vous êtes redirigé..."
 
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:247
+#: src/components/sign-up-handle-form.tsx:247
 msgid "You can change this username to any domain name you control after your account is set up."
 msgstr "Vous pourrez changer ce nom d'utilisateur pour n'importe quel nom de domaine sous votre contrôle une fois votre compte créé."
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:116
+#: src/components/reset-password-view.tsx:112
 msgid "You can now sign in with your new password."
 msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
 
-#: src/views/authorize/reset-password/reset-password-confirm-form.tsx:53
+#: src/components/reset-password-confirm-form.tsx:53
 msgid "You will receive an email with a \"reset code\". Enter that code here then enter your new password."
-msgstr "Vous aver reçu un email avec un \"code de réinitialisation\". Saisissez ce code ici puis entrez votre nouveau mot de passe."
+msgstr "Vous avez reçu un email avec un \"code de réinitialisation\". Saisissez ce code ici puis entrez votre nouveau mot de passe."
 
-#: src/views/authorize/sign-up/sign-up-view.tsx:121
+#: src/components/sign-up-view.tsx:118
 msgid "Your account"
 msgstr "Votre compte"
 
+#: src/routes/account/page.tsx:15
+msgid "Your atmosphere account is hosted by <0>{name}</0>."
+msgstr "Votre compte Atmosphere est hébergé par <0>{name}</0>."
+
 #. placeholder {0}: segment.length ? ( <strong className="text-gray-800 dark:text-gray-200"> {preview} </strong> ) : ( <span aria-hidden className="w-24 rounded-md bg-gray-300 p-2 dark:bg-slate-600" /> )
-#: src/views/authorize/sign-up/sign-up-handle-form.tsx:230
+#: src/components/sign-up-handle-form.tsx:230
 msgid "Your full username will be: {0}"
 msgstr "Votre nom d'utilisateur complet sera : {0}"
 
-#: src/views/authorize/reset-password/reset-password-view.tsx:108
+#: src/components/reset-password-view.tsx:104
 msgid "Your password has been updated!"
 msgstr "Votre mot de passe a été mis à jour !"
 
