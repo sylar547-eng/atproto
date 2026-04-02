@@ -160,10 +160,6 @@ msgstr "Bluesky App services"
 msgid "Bluesky Chat services"
 msgstr "Bluesky Chat services"
 
-#: src/account-page.tsx:77
-msgid "Branding"
-msgstr "Branding"
-
 #. placeholder {0}: consentLabel || <Trans>Authorize</Trans>
 #: src/components/consent-form.tsx:172
 msgid "By clicking <0>{0}</0>, you will grant this application access to your account in accordance with its <1>terms of service</1> and <2>privacy policy</2>."
