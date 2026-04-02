@@ -1,19 +1,17 @@
 import { Trans, useLingui } from '@lingui/react/macro'
-import { ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
+import { ReactNode, useCallback, useEffect, useState } from 'react'
 import type { Session } from '@atproto/oauth-provider-api'
-import {
-  LayoutTitlePage,
-  LayoutTitlePageProps,
-} from '#/layouts/layout-title-page.tsx'
 import { Override } from '#/lib/util.ts'
+import { LayoutTitle, LayoutTitleProps } from './layouts/layout-title.tsx'
 import { SignInForm, SignInFormOutput } from './sign-in-form.tsx'
 import { SignInPicker } from './sign-in-picker.tsx'
 
 export type SignInViewProps = Override<
-  LayoutTitlePageProps,
+  LayoutTitleProps,
   {
     sessions: readonly Session[]
-    selectSub: (sub: string | null) => void
+    session: Session | null
+    setSession: (session: Session | null) => void
     loginHint?: string
 
     onSignIn: (
@@ -30,7 +28,8 @@ export type SignInViewProps = Override<
 export function SignInView({
   loginHint,
   sessions,
-  selectSub,
+  session,
+  setSession,
 
   onSignIn,
   onSignUp,
@@ -38,15 +37,14 @@ export function SignInView({
   onBack,
   backLabel,
 
-  // LayoutTitlePage
+  // LayoutTitle
   title,
   subtitle,
   ...props
 }: SignInViewProps) {
   const { t } = useLingui()
-  const session = useMemo(() => sessions.find((s) => s.selected), [sessions])
-  const clearSession = useCallback(() => selectSub(null), [selectSub])
-  const accounts = useMemo(() => sessions.map((s) => s.account), [sessions])
+  const clearSession = useCallback(() => setSession(null), [setSession])
+
   const [showSignInForm, setShowSignInForm] = useState(sessions.length === 0)
 
   title ??= t({ message: 'Sign in', context: 'noun' })
@@ -63,7 +61,7 @@ export function SignInView({
     if (!session.loginRequired) return null
 
     return (
-      <LayoutTitlePage
+      <LayoutTitle
         {...props}
         title={title}
         subtitle={subtitle ?? <Trans>Confirm your password to continue</Trans>}
@@ -78,13 +76,13 @@ export function SignInView({
           usernameReadonly={true}
           rememberDefault={true}
         />
-      </LayoutTitlePage>
+      </LayoutTitle>
     )
   }
 
   if (loginHint) {
     return (
-      <LayoutTitlePage
+      <LayoutTitle
         {...props}
         title={title}
         subtitle={subtitle ?? <Trans>Enter your password</Trans>}
@@ -97,13 +95,13 @@ export function SignInView({
           usernameDefault={loginHint}
           usernameReadonly={true}
         />
-      </LayoutTitlePage>
+      </LayoutTitle>
     )
   }
 
   if (sessions.length === 0) {
     return (
-      <LayoutTitlePage
+      <LayoutTitle
         {...props}
         title={title}
         subtitle={subtitle ?? <Trans>Enter your username and password</Trans>}
@@ -114,13 +112,13 @@ export function SignInView({
           onBack={onBack}
           backLabel={backLabel}
         />
-      </LayoutTitlePage>
+      </LayoutTitle>
     )
   }
 
   if (showSignInForm) {
     return (
-      <LayoutTitlePage
+      <LayoutTitle
         {...props}
         title={title}
         subtitle={subtitle ?? <Trans>Enter your username and password</Trans>}
@@ -130,24 +128,24 @@ export function SignInView({
           onForgotPassword={onForgotPassword}
           onBack={() => setShowSignInForm(false)}
         />
-      </LayoutTitlePage>
+      </LayoutTitle>
     )
   }
 
   return (
-    <LayoutTitlePage
+    <LayoutTitle
       {...props}
       title={title}
       subtitle={subtitle ?? <Trans>Select from an existing account</Trans>}
     >
       <SignInPicker
-        accounts={accounts}
-        onAccount={(a) => selectSub(a.sub)}
+        sessions={sessions}
+        onSession={setSession}
         onOther={() => setShowSignInForm(true)}
         onBack={onBack}
         backLabel={backLabel}
         onSignUp={onSignUp}
       />
-    </LayoutTitlePage>
+    </LayoutTitle>
   )
 }

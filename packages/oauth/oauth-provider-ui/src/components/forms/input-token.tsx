@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { ChangeEvent, useState } from 'react'
-import { Override } from '../../lib/util.ts'
+import { Override } from '#/lib/util.ts'
 import { TokenIcon } from '../utils/icons.tsx'
 import { InputText, InputTextProps } from './input-text.tsx'
 

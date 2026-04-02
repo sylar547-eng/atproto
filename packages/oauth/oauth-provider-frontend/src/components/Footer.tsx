@@ -1,13 +1,12 @@
 import { useLingui } from '@lingui/react/macro'
-import { ReactNode } from '@tanstack/react-router'
-import { useMemo } from 'react'
+import { ReactNode, useMemo } from 'react'
+import type { LinkDefinition } from '@atproto/oauth-provider-api'
 import { LocaleSelector } from '#/components/LocaleSelector'
 import { useCustomizationData } from '#/data/useCustomizationData'
 import { useLocale } from '#/locales'
 import { Locale, locales } from '#/locales/locales'
 import { getLangString } from '#/util/lang'
 import { useLangString } from '#/util/lang-string'
-import type { LinkDefinition } from '@atproto/oauth-provider-api'
 
 export function Footer() {
   const { locale, setLocale } = useLocale()

@@ -1,16 +1,13 @@
-import { Trans, useLingui } from '@lingui/react/macro'
+import { Trans } from '@lingui/react/macro'
 import { useState } from 'react'
 import { Button } from '#/components/forms/button.tsx'
-import {
-  LayoutTitlePage,
-  LayoutTitlePageProps,
-} from '#/layouts/layout-title-page.tsx'
 import { Override } from '#/lib/util.ts'
+import { LayoutTitle, LayoutTitleProps } from './layouts/layout-title.tsx'
 import { ResetPasswordConfirmForm } from './reset-password-confirm-form.tsx'
 import { ResetPasswordRequestForm } from './reset-password-request-form.tsx'
 
 export type ResetPasswordViewProps = Override<
-  LayoutTitlePageProps,
+  LayoutTitleProps,
   {
     emailDefault?: string
     onresetPasswordRequest: (
@@ -40,17 +37,16 @@ export function ResetPasswordView({
   onResetPasswordConfirm,
   onBack,
 
-  // LayoutTitlePage
+  // LayoutTitle
   ...props
 }: ResetPasswordViewProps) {
-  const { t } = useLingui()
   const [view, setView] = useState<View>(View.RequestReset)
 
   if (view === View.RequestReset) {
     return (
-      <LayoutTitlePage
+      <LayoutTitle
         {...props}
-        title={props.title || t`Forgot Password`}
+        title={props.title || <Trans>Forgot Password</Trans>}
         subtitle={
           props.subtitle || <Trans>Let's get your password reset!</Trans>
         }
@@ -71,15 +67,15 @@ export function ResetPasswordView({
             <Trans>Already have a code?</Trans>
           </Button>
         </center>
-      </LayoutTitlePage>
+      </LayoutTitle>
     )
   }
 
   if (view === View.ConfirmReset) {
     return (
-      <LayoutTitlePage
+      <LayoutTitle
         {...props}
-        title={props.title || t`Reset Password`}
+        title={props.title || <Trans>Reset Password</Trans>}
         subtitle={
           props.subtitle || (
             <Trans>Enter the code you received to reset your password.</Trans>
@@ -95,15 +91,15 @@ export function ResetPasswordView({
           cancelLabel={<Trans>Back</Trans>}
           onCancel={onBack}
         />
-      </LayoutTitlePage>
+      </LayoutTitle>
     )
   }
 
   if (view === View.PasswordUpdated) {
     return (
-      <LayoutTitlePage
+      <LayoutTitle
         {...props}
-        title={props.title || t`Password Updated`}
+        title={props.title || <Trans>Password Updated</Trans>}
         subtitle={
           props.subtitle || <Trans>Your password has been updated!</Trans>
         }
@@ -119,7 +115,7 @@ export function ResetPasswordView({
             <Trans>Okay</Trans>
           </Button>
         </center>
-      </LayoutTitlePage>
+      </LayoutTitle>
     )
   }
 

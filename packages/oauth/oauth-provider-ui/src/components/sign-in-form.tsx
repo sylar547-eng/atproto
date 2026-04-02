@@ -129,7 +129,7 @@ export function SignInForm({
       ref={mergeRefs([ref, formRef])}
       onLoading={setLoading}
       onCancel={onBack}
-      cancelLabel={backLabel ?? t`Back`}
+      cancelLabel={backLabel ?? <Trans>Back</Trans>}
       append={children}
       invalid={
         invalid || !username || !password || (secondFactor != null && !otp)

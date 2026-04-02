@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { JSX, ReactNode, memo } from 'react'
-import { Override } from '../../lib/util.ts'
+import { Override } from '#/lib/util.ts'
 import { AlertIcon, CircleInfoIcon } from './icons.tsx'
 
 export type AdmonitionProps = Override<
@@ -10,6 +10,7 @@ export type AdmonitionProps = Override<
     title?: ReactNode
     append?: ReactNode
     type?: 'alert' | 'status'
+    noIcon?: boolean
   }
 >
 
@@ -18,6 +19,7 @@ export const Admonition = memo(function Admonition({
   title,
   type = 'status',
   append,
+  noIcon = false,
 
   // div
   children,
@@ -48,7 +50,9 @@ export const Admonition = memo(function Admonition({
         className,
       )}
     >
-      <Icon aria-hidden className={clsx('size-6 fill-current', titleColor)} />
+      {!noIcon && (
+        <Icon aria-hidden className={clsx('size-6 fill-current', titleColor)} />
+      )}
 
       <div className="flex flex-1 flex-col justify-center space-y-1">
         {title && <h3 className={`text-md ${titleColor}`}>{title}</h3>}

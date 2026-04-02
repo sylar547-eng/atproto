@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { JSX, ReactNode, useState } from 'react'
-import { Override } from '../../lib/util.ts'
+import { Override } from '#/lib/util.ts'
 
 export type InputContainerProps = Override<
   JSX.IntrinsicElements['div'],
@@ -9,6 +9,8 @@ export type InputContainerProps = Override<
     append?: ReactNode
     bellow?: ReactNode
     actionable?: boolean
+    transparent?: boolean
+    onAction?: () => void
   }
 >
 
@@ -17,17 +19,21 @@ export function InputContainer({
   append,
   bellow,
   actionable,
+  transparent,
+  onAction,
 
   // div
   className,
   children,
   onFocus,
   onBlur,
+  onClick,
+  onKeyDown,
   ...props
 }: InputContainerProps) {
   const [hasFocus, setHasFocus] = useState(false)
 
-  actionable ??= props.onClick != null
+  actionable ??= onAction != null || onClick != null
 
   return (
     <div
@@ -40,6 +46,29 @@ export function InputContainer({
         onBlur?.(event)
         if (!event.defaultPrevented) setHasFocus(false)
       }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (
+          onAction &&
+          event.target === event.currentTarget &&
+          !event.defaultPrevented &&
+          (event.key === 'Enter' || event.key === ' ')
+        ) {
+          event.preventDefault()
+          event.stopPropagation()
+          onAction?.()
+        }
+      }}
+      onClick={(event) => {
+        onClick?.(event)
+        if (onAction && !event.defaultPrevented) {
+          event.stopPropagation()
+          event.preventDefault()
+          onAction?.()
+        }
+      }}
+      tabIndex={actionable ? 0 : -1}
+      role={actionable ? 'button' : undefined}
       className={clsx(
         // Layout
         'min-h-12',
@@ -57,7 +86,7 @@ export function InputContainer({
         'has-focus:ring-primary has-focus:ring-2 has-focus:ring-offset-1 has-focus:ring-offset-white dark:has-focus:ring-offset-black',
 
         // Background
-        'bg-gray-100 dark:bg-gray-800',
+        transparent ? 'bg-transparent' : 'bg-gray-100 dark:bg-gray-800',
         actionable
           ? 'cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700'
           : undefined,

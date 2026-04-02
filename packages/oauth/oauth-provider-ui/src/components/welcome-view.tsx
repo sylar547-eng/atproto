@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro'
-import { Button } from '#/components/forms/button.tsx'
-import { LayoutWelcome, LayoutWelcomeProps } from '#/layouts/layout-welcome'
 import { Override } from '#/lib/util.ts'
+import { Button } from './forms/button.tsx'
+import { LayoutWelcome, LayoutWelcomeProps } from './layouts/layout-welcome'
 
 export type WelcomeViewParams = Override<
   LayoutWelcomeProps,

@@ -10,11 +10,7 @@ export function CustomizationProvider({
   children: ReactNode
   value: CustomizationData
 }) {
-  return (
-    <CustomizationContext.Provider value={value}>
-      {children}
-    </CustomizationContext.Provider>
-  )
+  return <CustomizationContext value={value}>{children}</CustomizationContext>
 }
 
 export function useCustomizationData() {

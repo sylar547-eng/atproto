@@ -1,7 +1,6 @@
 import type { PermissionSet, PermissionSets } from '#/hydration-data.d.ts'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { Fragment, HTMLAttributes, ReactNode, useMemo } from 'react'
-import { Override } from '#/lib/util'
 import {
   AudParam,
   BlobPermission,
@@ -12,9 +11,10 @@ import {
   RpcPermission,
   ScopePermissionsTransition,
 } from '@atproto/oauth-scopes'
-import { Checkbox } from '../forms/checkbox'
-import { Admonition, AdmonitionProps } from './admonition'
-import { DescriptionCard } from './description-card'
+import { Override } from '#/lib/util'
+import { Checkbox } from '../forms/checkbox.tsx'
+import { Admonition, AdmonitionProps } from './admonition.tsx'
+import { DescriptionCard } from './description-card.tsx'
 import {
   AccountOutlinedIcon,
   AtSymbolIcon,
@@ -26,8 +26,8 @@ import {
   EmailIcon,
   NewspaperIcon,
   RaisingHandIcon,
-} from './icons'
-import { LangProp } from './lang-string'
+} from './icons.tsx'
+import { LangProp } from './lang-string.tsx'
 
 export type ScopeDescriptionProps = Override<
   HTMLAttributes<HTMLDivElement>,
@@ -35,7 +35,7 @@ export type ScopeDescriptionProps = Override<
     clientTrusted?: boolean
     clientFirstParty?: boolean
     scope?: string
-    permissionSets: PermissionSets
+    permissionSets?: PermissionSets
 
     allowEmail?: boolean
     onAllowEmail?: (allowed: boolean) => void
@@ -106,7 +106,7 @@ function IncludedPermissions({
   permissionSets,
 }: {
   includeScopes: IncludeScope[]
-  permissionSets: PermissionSets
+  permissionSets?: PermissionSets
 }) {
   if (!includeScopes.length) return null
 
@@ -116,7 +116,7 @@ function IncludedPermissions({
         <IncludeScopePermissions
           key={i}
           includeScope={includeScope}
-          permissionSet={permissionSets[includeScope.nsid]}
+          permissionSet={permissionSets?.[includeScope.nsid]}
         />
       ))}
     </>

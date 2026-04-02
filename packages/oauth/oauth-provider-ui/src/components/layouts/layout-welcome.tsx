@@ -2,8 +2,8 @@ import { useLingui } from '@lingui/react/macro'
 import { clsx } from 'clsx'
 import { JSX, ReactNode } from 'react'
 import { useCustomizationData } from '#/contexts/customization.tsx'
-import { PageFooter } from '../components/utils/page-footer.tsx'
-import { Override } from '../lib/util.ts'
+import { Override } from '#/lib/util.ts'
+import { PageFooter } from '../utils/page-footer.tsx'
 
 export type LayoutWelcomeProps = Override<
   JSX.IntrinsicElements['div'],

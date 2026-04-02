@@ -1,5 +1,5 @@
 import { JSX, ReactNode } from 'react'
-import { Override } from '../../lib/util.ts'
+import { Override } from '#/lib/util.ts'
 
 export type FormCardProps = Override<
   JSX.IntrinsicElements['form'],

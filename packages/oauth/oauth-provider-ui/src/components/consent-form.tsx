@@ -4,14 +4,14 @@ import { ReactNode, useState } from 'react'
 import type { Account } from '@atproto/oauth-provider-api'
 import { AccountPermission } from '@atproto/oauth-scopes'
 import type { OAuthClientMetadata } from '@atproto/oauth-types'
-import { Button } from '#/components/forms/button.tsx'
-import { FormCard, FormCardProps } from '#/components/forms/form-card.tsx'
-import { AccountIdentifier } from '#/components/utils/account-identifier.tsx'
-import { ClientImage } from '#/components/utils/client-image.tsx'
-import { ClientName } from '#/components/utils/client-name.tsx'
-import { DescriptionCard } from '#/components/utils/description-card.tsx'
-import { ScopeDescription } from '#/components/utils/scope-description.tsx'
 import { Override } from '#/lib/util.ts'
+import { Button } from './forms/button.tsx'
+import { FormCard, FormCardProps } from './forms/form-card.tsx'
+import { AccountIdentifier } from './utils/account-identifier.tsx'
+import { ClientImage } from './utils/client-image.tsx'
+import { ClientName } from './utils/client-name.tsx'
+import { DescriptionCard } from './utils/description-card.tsx'
+import { ScopeDescription } from './utils/scope-description.tsx'
 
 export type ConsentFormProps = Override<
   Omit<FormCardProps, 'onSubmit' | 'cancel' | 'actions' | 'children'>,
@@ -127,11 +127,13 @@ export function ConsentForm({
           !scope || scope === 'atproto' ? (
             <Trans>
               wants to uniquely identify you through your{' '}
-              <AccountIdentifier account={account} /> account
+              <AccountIdentifier account={account} className="font-bold" />{' '}
+              account
             </Trans>
           ) : (
             <Trans>
-              wants to access your <AccountIdentifier account={account} />{' '}
+              wants to access your{' '}
+              <AccountIdentifier account={account} className="font-bold" />{' '}
               account
             </Trans>
           )

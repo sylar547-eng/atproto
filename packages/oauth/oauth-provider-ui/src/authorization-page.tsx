@@ -2,15 +2,17 @@ import './style.css'
 
 import type { HydrationData } from '#/hydration-data.d.ts'
 import { Trans } from '@lingui/react/macro'
-import { StrictMode } from 'react'
+import { StrictMode, useCallback, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ErrorBoundary } from 'react-error-boundary'
+import { ConsentView } from '#/components/consent-view.tsx'
+import { LayoutTitle } from '#/components/layouts/layout-title'
+import { LayoutWelcome } from '#/components/layouts/layout-welcome.tsx'
 import { ErrorCard } from '#/components/utils/error-card.tsx'
 import { CustomizationProvider } from '#/contexts/customization.tsx'
-import { LayoutWelcome } from '#/layouts/layout-welcome'
+import { SessionProvider, useSessionContext } from '#/contexts/session.tsx'
 import { LocaleProvider } from '#/locales/locale-provider.tsx'
-import { AuthorizeView } from '#/routes/oauth/authorize/authorize-view.tsx'
-import { SessionsProvider } from './contexts/sessions'
+import { Authenticate } from '#/routes/authenticate.tsx'
 
 const {
   __authorizeData: authorizeData,
@@ -37,19 +39,96 @@ const container = document.getElementById('root')!
 createRoot(container).render(
   <StrictMode>
     <CustomizationProvider value={customizationData}>
-      <SessionsProvider initialSessions={initialSessions}>
-        <LocaleProvider userLocales={authorizeData.uiLocales?.split(' ')}>
-          <ErrorBoundary
-            fallbackRender={({ error }) => (
-              <LayoutWelcome title={<Trans>Error</Trans>}>
-                <ErrorCard error={error} />
-              </LayoutWelcome>
-            )}
+      <LocaleProvider
+        userLocales={
+          authorizeData.uiLocales?.split(' ') ?? window.navigator.languages
+        }
+      >
+        <ErrorBoundary
+          fallbackRender={({ error }) => (
+            <LayoutWelcome title={<Trans>Error</Trans>}>
+              <ErrorCard error={error} />
+            </LayoutWelcome>
+          )}
+        >
+          <SessionProvider
+            initialSessions={initialSessions}
+            initialSelected={authorizeData.selectedSub}
           >
-            <AuthorizeView authorizeData={authorizeData} />
-          </ErrorBoundary>
-        </LocaleProvider>
-      </SessionsProvider>
+            <InternalView />
+          </SessionProvider>
+        </ErrorBoundary>
+      </LocaleProvider>
     </CustomizationProvider>
   </StrictMode>,
 )
+
+// @NOTE We do not want to use a router here because we do not want any change
+// in the view to be reflected as a browser navigation.
+function InternalView() {
+  const { session, setSession, doConsent, doReject } = useSessionContext()
+
+  const forceSignIn = authorizeData.loginHint != null
+  const [isDone, setIsDone] = useState(
+    session != null && session.consentRequired === false,
+  )
+
+  const performRedirect = useCallback((url: string) => {
+    // @TODO At this point, the request cannot be accepted/rejected anymore.
+    // We should probably change the app's state to something that indicates
+    // that in order to improve UX in case the user comes back to the app.
+    // This is currently ensured by the backend (through back-forward cache
+    // busting) but handling it here would provide a better UX since the
+    // backend will remove (and prevent access) to accepted/rejected requests
+    // data, while the back-forward cache remembers them.
+
+    window.location.href = url
+    setTimeout(() => setIsDone(true))
+  }, [])
+
+  const doConsentAndRedirect = useCallback(
+    async (...args: Parameters<typeof doConsent>) => {
+      const { url } = await doConsent(...args)
+      performRedirect(url)
+    },
+    [doConsent, performRedirect],
+  )
+
+  const doRejectAndRedirect = useCallback(
+    async (...args: Parameters<typeof doReject>) => {
+      const { url } = await doReject(...args)
+      performRedirect(url)
+    },
+    [doReject, performRedirect],
+  )
+
+  return (
+    <Authenticate
+      onCancel={doRejectAndRedirect}
+      loginHint={authorizeData.loginHint}
+      promptMode={authorizeData.promptMode}
+      skipWelcomeScreen={forceSignIn || initialSessions.length > 0}
+    >
+      {session && !isDone ? (
+        <ConsentView
+          clientId={authorizeData.clientId}
+          clientMetadata={authorizeData.clientMetadata}
+          clientTrusted={authorizeData.clientTrusted}
+          clientFirstParty={authorizeData.clientFirstParty}
+          permissionSets={authorizeData.permissionSets}
+          account={session.account}
+          scope={authorizeData.scope}
+          onConsent={(scope) =>
+            doConsentAndRedirect(session.account.sub, scope)
+          }
+          onReject={doRejectAndRedirect}
+          onBack={forceSignIn ? undefined : () => setSession(null)}
+        />
+      ) : (
+        <LayoutTitle title={<Trans>Login complete</Trans>}>
+          <Trans>You are being redirected...</Trans>
+        </LayoutTitle>
+      )}
+    </Authenticate>
+  )
+}

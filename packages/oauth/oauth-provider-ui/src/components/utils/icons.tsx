@@ -1,5 +1,5 @@
 import { type FunctionComponent, type JSX, forwardRef } from 'react'
-import { Override } from '../../lib/util.ts'
+import { Override } from '#/lib/util.ts'
 
 export type IconProps = Override<
   Omit<JSX.IntrinsicElements['svg'], 'viewBox' | 'children' | 'xmlns'>,
@@ -59,6 +59,18 @@ export const ArrowTop = makeSvgComponent(
   // https://github.com/bluesky-social/social-app/blob/b32568260f98ea879468fd1bdedacf85d1e6ae8c/src/components/icons/Arrow.tsx
   'M8 6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v9a1 1 0 1 1-2 0V8.414l-9.793 9.793a1 1 0 0 1-1.414-1.414L15.586 7H9a1 1 0 0 1-1-1Z',
   'ArrowTop',
+)
+
+export const ArrowBoxLeftIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/69164c640fef9c8315355391e0e6cb038440c431/assets/icons/arrowBoxLeft_stroke2_corner2_rounded.svg#L1
+  'M6 5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h5.25a1 1 0 1 1 0 2H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h5.25a1 1 0 1 1 0 2H6Zm8.793 1.793a1 1 0 0 1 1.414 0l4.5 4.5a1 1 0 0 1 0 1.414l-4.5 4.5a1 1 0 0 1-1.414-1.414L17.586 13H8.75a1 1 0 1 1 0-2h8.836l-2.793-2.793a1 1 0 0 1 0-1.414Z',
+  'ArrowBoxLeftIcon',
+)
+
+export const ArrowLeftIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/69164c640fef9c8315355391e0e6cb038440c431/assets/icons/arrowLeft_stroke2_corner0_rounded.svg#L2
+  'M3 12a1 1 0 0 1 .293-.707l6-6a1 1 0 0 1 1.414 1.414L6.414 11H20a1 1 0 1 1 0 2H6.414l4.293 4.293a1 1 0 0 1-1.414 1.414l-6-6A1 1 0 0 1 3 12Z',
+  'ArrowLeftIcon',
 )
 
 export const AlertIcon = makeSvgComponent(
@@ -125,10 +137,22 @@ export const GlobeIcon = makeSvgComponent(
   'GlobeIcon',
 )
 
+export const HomeIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/69164c640fef9c8315355391e0e6cb038440c431/assets/icons/home_stroke2_corner2_rounded.svg#L1
+  'M12.659 3.905a1 1 0 0 0-1.318 0l-6 5.25A1 1 0 0 0 5 9.907V18a1 1 0 0 0 1 1h3v-3a3 3 0 0 1 6 0v3h3a1 1 0 0 0 1-1V9.907a1 1 0 0 0-.341-.752l-6-5.25ZM10.024 2.4a3 3 0 0 1 3.952 0l6 5.25A3 3 0 0 1 21 9.907V18a3 3 0 0 1-3 3h-3a2 2 0 0 1-2-2v-3a1 1 0 0 0-2 0v3a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V9.907A3 3 0 0 1 4.024 7.65l6-5.25Z',
+  'HomeIcon',
+)
+
 export const ImageIcon = makeSvgComponent(
   // https://github.com/bluesky-social/social-app/blob/b32568260f98ea879468fd1bdedacf85d1e6ae8c/src/components/icons/Image.tsx
   'M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4Zm2 1v7.213l1.246-.932.044-.03a3 3 0 0 1 3.863.454c1.468 1.58 2.941 2.749 4.847 2.749 1.703 0 2.855-.555 4-1.618V5H5Zm14 10.357c-1.112.697-2.386 1.097-4 1.097-2.81 0-4.796-1.755-6.313-3.388a1 1 0 0 0-1.269-.164L5 14.712V19h14v-3.643ZM15 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-3 1a3 3 0 1 1 6 0 3 3 0 0 1-6 0Z',
   'ImageIcon',
+)
+
+export const KeyIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/69164c640fef9c8315355391e0e6cb038440c431/assets/icons/key_stroke2_corner2_rounded.svg#L1
+  'M3 12a4 4 0 0 1 7.212-2.385c.363.488.963.885 1.696.885h8.111l1.2 1.5-1.2 1.5h-1.783l-1.789-.894a1 1 0 0 0-.894 0l-1.79.894h-1.855c-.733 0-1.333.397-1.696.885A4 4 0 0 1 3 12Zm4-6a6 6 0 1 0 4.817 9.579.3.3 0 0 1 .076-.072l.017-.007H14a1 1 0 0 0 .447-.106L16 14.618l1.553.776c.139.07.292.106.447.106h2.02a2 2 0 0 0 1.561-.75l1.2-1.5a2 2 0 0 0 0-2.5l-1.2-1.5a2 2 0 0 0-1.562-.75h-8.11l-.016-.007a.3.3 0 0 1-.077-.071A6 6 0 0 0 7 6Zm0 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z',
+  'KeyIcon',
 )
 
 export const LockIcon = makeSvgComponent(
@@ -143,16 +167,40 @@ export const NewspaperIcon = makeSvgComponent(
   'NewspaperIcon',
 )
 
+export const MacintoshIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/69164c640fef9c8315355391e0e6cb038440c431/assets/icons/macintosh_stroke2_corner2_rounded.svg#L1
+  'M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v11a3 3 0 0 1-1 2.236V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-1.764c-.614-.55-1-1.348-1-2.236V5Zm3 14v1h10v-1H7ZM7 4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H7Zm0 2a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V6Zm2 1v4h6V7H9Zm4 8a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1Z',
+  'MacintoshIcon',
+)
+
 export const PaperPlaneIcon = makeSvgComponent(
   // https://github.com/bluesky-social/social-app/blob/b32568260f98ea879468fd1bdedacf85d1e6ae8c/src/components/icons/PaperPlane.tsx#L4
   'M3.374 3.22a1 1 0 0 1 1.073-.114l16 8a1 1 0 0 1 0 1.788l-16 8a1 1 0 0 1-1.417-1.136L4.97 12 3.03 4.243a1 1 0 0 1 .344-1.023ZM6.781 13l-1.284 5.133L17.764 12 5.497 5.867 6.781 11H9a1 1 0 1 1 0 2H6.78Z',
   'PaperPlaneIcon',
 )
 
+export const PlusIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/69164c640fef9c8315355391e0e6cb038440c431/assets/icons/plusSmall_stroke2_corner0_rounded.svg#L1
+  'M12 6a1 1 0 0 1 1 1v4h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H7a1 1 0 1 1 0-2h4V7a1 1 0 0 1 1-1Z',
+  'PlusIcon',
+)
+
 export const RaisingHandIcon = makeSvgComponent(
   // https://github.com/bluesky-social/social-app/blob/b32568260f98ea879468fd1bdedacf85d1e6ae8c/src/components/icons/RaisingHand.tsx
   'M12.5 4a.5.5 0 0 0-.5.5V10a1 1 0 1 1-2 0V5.5a.5.5 0 0 0-1 0V11a1 1 0 1 1-2 0V7.5a.5.5 0 0 0-1 0v6a6.5 6.5 0 1 0 13 0V9c-.513 0-.979.192-1.333.509-.41.368-.667.899-.667 1.491v.838c0 .826-.529 1.559-1.312 1.82A2.47 2.47 0 0 0 14 16a1 1 0 1 1-2 0 4.47 4.47 0 0 1 3-4.22V11c0-1.014.379-1.941 1-2.646V5.5a.5.5 0 0 0-1 0V10a1 1 0 1 1-2 0V4.5a.5.5 0 0 0-.5-.5Zm2.112-.838A2.5 2.5 0 0 1 18 5.5v1.626q.481-.124 1-.126a2 2 0 0 1 2 2v4.5a8.5 8.5 0 0 1-17 0v-6a2.5 2.5 0 0 1 3.039-2.442 2.5 2.5 0 0 1 3.349-1.896 2.498 2.498 0 0 1 4.224 0Z',
   'RaisingHandIcon',
+)
+
+export const ShieldIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/69164c640fef9c8315355391e0e6cb038440c431/assets/icons/shield_stroke2_corner0_rounded.svg#L1
+  'M11.675 2.054a1 1 0 0 1 .65 0l8 2.75A1 1 0 0 1 21 5.75v6.162c0 2.807-1.149 4.83-2.813 6.405-1.572 1.488-3.632 2.6-5.555 3.636l-.157.085a1 1 0 0 1-.95 0l-.157-.085c-1.923-1.037-3.983-2.148-5.556-3.636C4.15 16.742 3 14.719 3 11.912V5.75a1 1 0 0 1 .675-.946l8-2.75ZM5 6.464v5.448c0 2.166.851 3.687 2.188 4.952 1.276 1.209 2.964 2.158 4.812 3.157 1.848-1 3.536-1.948 4.813-3.157C18.148 15.6 19 14.078 19 11.912V6.464l-7-2.407-7 2.407Z',
+  'ShieldIcon',
+)
+
+export const TimesIcon = makeSvgComponent(
+  // https://github.com/bluesky-social/social-app/blob/f5994af6200ff335ae1ec7e9e18dfef41523e2c4/assets/icons/timesLarge_stroke2_corner0_rounded.svg#L1
+  'M4.293 4.293a1 1 0 0 1 1.414 0L12 10.586l6.293-6.293a1 1 0 1 1 1.414 1.414L13.414 12l6.293 6.293a1 1 0 0 1-1.414 1.414L12 13.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L10.586 12 4.293 5.707a1 1 0 0 1 0-1.414Z',
+  'TimesIcon',
 )
 
 export const TokenIcon = makeSvgComponent(

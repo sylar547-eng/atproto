@@ -1,14 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { ReactNode, useCallback, useState } from 'react'
 import type { CustomizationData } from '@atproto/oauth-provider-api'
-import { WizardCard } from '#/components/forms/wizard-card.tsx'
-import { HelpCard } from '#/components/utils/help-card.tsx'
 import { useCustomizationData } from '#/contexts/customization.tsx'
-import {
-  LayoutTitlePage,
-  LayoutTitlePageProps,
-} from '#/layouts/layout-title-page.tsx'
 import { Override } from '#/lib/util.ts'
+import { WizardCard } from './forms/wizard-card.tsx'
+import { LayoutTitle, LayoutTitleProps } from './layouts/layout-title.tsx'
 import {
   SignUpAccountForm,
   SignUpAccountFormOutput,
@@ -16,9 +12,10 @@ import {
 import { SignUpDisclaimer } from './sign-up-disclaimer.tsx'
 import { SignUpHandleForm } from './sign-up-handle-form.tsx'
 import { SignUpHcaptchaForm } from './sign-up-hcaptcha-form.tsx'
+import { HelpCard } from './utils/help-card.tsx'
 
 export type SignUpViewProps = Override<
-  LayoutTitlePageProps,
+  LayoutTitleProps,
   {
     customizationData?: CustomizationData
 
@@ -44,7 +41,7 @@ export function SignUpView({
   onBack,
   backLabel,
 
-  // LayoutTitlePage
+  // LayoutTitle
   title,
   subtitle,
   ...props
@@ -77,7 +74,7 @@ export function SignUpView({
   )
 
   return (
-    <LayoutTitlePage
+    <LayoutTitle
       {...props}
       title={title ?? t`Create Account`}
       subtitle={
@@ -158,6 +155,6 @@ export function SignUpView({
       />
 
       <HelpCard className="mt-4" links={links} />
-    </LayoutTitlePage>
+    </LayoutTitle>
   )
 }

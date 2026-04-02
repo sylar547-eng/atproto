@@ -36,6 +36,22 @@ export function Palette() {
       </div>
 
       <div className="flex items-center justify-center">
+        <div className="bg-secondary-25 p-10" />
+        <div className="bg-secondary-50 p-10" />
+        <div className="bg-secondary-100 p-10" />
+        <div className="bg-secondary-200 p-10" />
+        <div className="bg-secondary-300 p-10" />
+        <div className="bg-secondary-400 p-10" />
+        <div className="bg-secondary-500 p-10" />
+        <div className="bg-secondary-600 p-10" />
+        <div className="bg-secondary-700 p-10" />
+        <div className="bg-secondary-800 p-10" />
+        <div className="bg-secondary-900 p-10" />
+        <div className="bg-secondary-950 p-10" />
+        <div className="bg-secondary-975 p-10" />
+      </div>
+
+      <div className="flex items-center justify-center">
         <div className="bg-error-25 p-10" />
         <div className="bg-error-50 p-10" />
         <div className="bg-error-100 p-10" />

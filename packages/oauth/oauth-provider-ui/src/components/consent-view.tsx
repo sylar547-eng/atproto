@@ -1,16 +1,13 @@
 import type { PermissionSets } from '#/hydration-data.d.ts'
-import { Trans, useLingui } from '@lingui/react/macro'
+import { Trans } from '@lingui/react/macro'
 import type { Account } from '@atproto/oauth-provider-api'
 import type { OAuthClientMetadata } from '@atproto/oauth-types'
-import {
-  LayoutTitlePage,
-  LayoutTitlePageProps,
-} from '#/layouts/layout-title-page.tsx'
 import { Override } from '#/lib/util.ts'
 import { ConsentForm } from './consent-form.tsx'
+import { LayoutTitle, LayoutTitleProps } from './layouts/layout-title.tsx'
 
 export type ConsentViewProps = Override<
-  LayoutTitlePageProps,
+  LayoutTitleProps,
   {
     clientId: string
     clientMetadata: OAuthClientMetadata
@@ -39,8 +36,8 @@ export function ConsentView({
   onReject,
   onBack,
 
-  // LayoutTitlePage
-  title,
+  // LayoutTitle
+  title = <Trans>Authorize</Trans>,
   subtitle = (
     <Trans>
       Grant access to your{' '}
@@ -52,14 +49,8 @@ export function ConsentView({
   ),
   ...props
 }: ConsentViewProps) {
-  const { t } = useLingui()
-
   return (
-    <LayoutTitlePage
-      {...props}
-      title={title ?? t`Authorize`}
-      subtitle={subtitle}
-    >
+    <LayoutTitle title={title} subtitle={subtitle} {...props}>
       <ConsentForm
         clientId={clientId}
         clientMetadata={clientMetadata}
@@ -72,6 +63,6 @@ export function ConsentView({
         onConsent={onConsent}
         onReject={onReject}
       />
-    </LayoutTitlePage>
+    </LayoutTitle>
   )
 }

@@ -64,6 +64,7 @@ export default defineConfig({
       '@atproto/oauth-provider-api',
       '@atproto/did',
       '@atproto/oauth-scopes',
+      '@atproto/oauth-types',
       '@atproto/syntax',
     ],
   },

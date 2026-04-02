@@ -3,13 +3,13 @@ import { FormEvent, ReactNode, useCallback } from 'react'
 import {
   UseAsyncActionOptions,
   useAsyncAction,
-} from '../../hooks/use-async-action.ts'
-import { Override } from '../../lib/util.ts'
+} from '#/hooks/use-async-action.ts'
+import { Override } from '#/lib/util.ts'
 import { ErrorCard } from '../utils/error-card.tsx'
 import { Button } from './button.tsx'
 import { FormCard, FormCardProps } from './form-card.tsx'
 
-export type { AsyncActionController } from '../../hooks/use-async-action.ts'
+export type { AsyncActionController } from '#/hooks/use-async-action.ts'
 
 export type ErrorRender = (data: { error: Error }) => ReactNode
 export const errorRenderDefault: ErrorRender = ({ error }) => (

@@ -6,9 +6,9 @@ import { StrictMode, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Button } from '#/components/forms/button.tsx'
 import { FormCard } from '#/components/forms/form-card.tsx'
+import { LayoutWelcome } from '#/components/layouts/layout-welcome.tsx'
 import { Admonition } from '#/components/utils/admonition.tsx'
 import { CustomizationProvider } from '#/contexts/customization.tsx'
-import { LayoutTitlePage } from '#/layouts/layout-title-page'
 import { LocaleProvider } from '#/locales/locale-provider.tsx'
 
 const {
@@ -33,7 +33,7 @@ function CookieErrorView() {
   const url = useMemo(() => new URL(continueUrl), [continueUrl])
 
   return (
-    <LayoutTitlePage title={<Trans>Cookie Error</Trans>}>
+    <LayoutWelcome title={<Trans>Cookie Error</Trans>}>
       <FormCard
         action={url.origin}
         method="GET"
@@ -55,6 +55,6 @@ function CookieErrorView() {
           </Trans>
         </Admonition>
       </FormCard>
-    </LayoutTitlePage>
+    </LayoutWelcome>
   )
 }

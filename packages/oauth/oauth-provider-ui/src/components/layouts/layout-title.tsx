@@ -1,9 +1,9 @@
 import { clsx } from 'clsx'
 import { JSX, ReactNode } from 'react'
-import { Override } from '../lib/util.ts'
-import { LocaleSelector } from '../locales/locale-selector.tsx'
+import { Override } from '#/lib/util.ts'
+import { LocaleSelector } from '#/locales/locale-selector.tsx'
 
-export type LayoutTitlePageProps = Override<
+export type LayoutTitleProps = Override<
   JSX.IntrinsicElements['div'],
   {
     title?: ReactNode
@@ -11,7 +11,7 @@ export type LayoutTitlePageProps = Override<
   }
 >
 
-export function LayoutTitlePage({
+export function LayoutTitle({
   title,
   subtitle,
 
@@ -19,7 +19,7 @@ export function LayoutTitlePage({
   className,
   children,
   ...props
-}: LayoutTitlePageProps) {
+}: LayoutTitleProps) {
   const htmlTitle = typeof title === 'string' ? title : undefined
 
   return (

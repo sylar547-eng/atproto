@@ -10,8 +10,8 @@ import {
   RequestExpiredError,
   SecondAuthenticationFactorRequiredError,
   UnknownRequestUriError,
-} from '../../lib/api.ts'
-import { JsonErrorResponse } from '../../lib/json-client.ts'
+} from '#/lib/api.ts'
+import { JsonErrorResponse } from '#/lib/json-client.ts'
 
 export type ApiErrorMessageProps = {
   error: unknown

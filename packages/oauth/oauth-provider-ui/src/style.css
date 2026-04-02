@@ -11,6 +11,10 @@
   --branding-color-primary-contrast: 255 255 255;
   --branding-color-primary-hue: 265;
 
+  --branding-color-secondary: 32 188 7;
+  --branding-color-secondary-contrast: 255 255 255;
+  --branding-color-secondary-hue: 112;
+
   --branding-color-error: 255 0 110;
   --branding-color-error-contrast: 0 0 0;
   --branding-color-error-hue: 334.11764705882354;
@@ -26,16 +30,19 @@
 
 :root {
   --hue-primary: var(--branding-color-primary-hue);
+  --hue-secondary: var(--branding-color-secondary-hue);
   --hue-error: var(--branding-color-error-hue);
   --hue-warning: var(--branding-color-warning-hue);
   --hue-success: var(--branding-color-success-hue);
 
   --color-primary: rgb(var(--branding-color-primary));
+  --color-secondary: rgb(var(--branding-color-secondary));
   --color-error: rgb(var(--branding-color-error));
   --color-warning: rgb(var(--branding-color-warning));
   --color-success: rgb(var(--branding-color-success));
 
   --color-primary-contrast: rgb(var(--branding-color-primary-contrast));
+  --color-secondary-contrast: rgb(var(--branding-color-secondary-contrast));
   --color-error-contrast: rgb(var(--branding-color-error-contrast));
   --color-warning-contrast: rgb(var(--branding-color-warning-contrast));
   --color-success-contrast: rgb(var(--branding-color-success-contrast));
@@ -69,6 +76,20 @@
   --color-primary-900: hsl(var(--hue-primary) 100% 18%);
   --color-primary-950: hsl(var(--hue-primary) 100% 10%);
   --color-primary-975: hsl(var(--hue-primary) 100% 7%);
+
+  --color-secondary-25: hsl(var(--hue-secondary) 100% 97%);
+  --color-secondary-50: hsl(var(--hue-secondary) 100% 95%);
+  --color-secondary-100: hsl(var(--hue-secondary) 100% 90%);
+  --color-secondary-200: hsl(var(--hue-secondary) 100% 80%);
+  --color-secondary-300: hsl(var(--hue-secondary) 100% 70%);
+  --color-secondary-400: hsl(var(--hue-secondary) 100% 60%);
+  --color-secondary-500: hsl(var(--hue-secondary) 100% 53%);
+  --color-secondary-600: hsl(var(--hue-secondary) 100% 42%);
+  --color-secondary-700: hsl(var(--hue-secondary) 100% 34%);
+  --color-secondary-800: hsl(var(--hue-secondary) 100% 26%);
+  --color-secondary-900: hsl(var(--hue-secondary) 100% 18%);
+  --color-secondary-950: hsl(var(--hue-secondary) 100% 10%);
+  --color-secondary-975: hsl(var(--hue-secondary) 100% 7%);
 
   --color-error-25: hsl(var(--hue-error) 82% 97%);
   --color-error-50: hsl(var(--hue-error) 82% 95%);
@@ -164,6 +185,20 @@
   --color-primary-950: var(--color-primary-950);
   --color-primary-975: var(--color-primary-975);
 
+  --color-secondary-25: var(--color-secondary-25);
+  --color-secondary-50: var(--color-secondary-50);
+  --color-secondary-100: var(--color-secondary-100);
+  --color-secondary-200: var(--color-secondary-200);
+  --color-secondary-300: var(--color-secondary-300);
+  --color-secondary-400: var(--color-secondary-400);
+  --color-secondary-500: var(--color-secondary-500);
+  --color-secondary-600: var(--color-secondary-600);
+  --color-secondary-700: var(--color-secondary-700);
+  --color-secondary-800: var(--color-secondary-800);
+  --color-secondary-900: var(--color-secondary-900);
+  --color-secondary-950: var(--color-secondary-950);
+  --color-secondary-975: var(--color-secondary-975);
+
   --color-error-25: var(--color-error-25);
   --color-error-50: var(--color-error-50);
   --color-error-100: var(--color-error-100);
@@ -207,11 +242,13 @@
   --color-success-975: var(--color-success-975);
 
   --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
   --color-error: var(--color-error);
   --color-warning: var(--color-warning);
   --color-success: var(--color-success);
 
   --color-primary-contrast: var(--color-primary-contrast);
+  --color-secondary-contrast: var(--color-secondary-contrast);
   --color-error-contrast: var(--color-error-contrast);
   --color-warning-contrast: var(--color-warning-contrast);
   --color-success-contrast: var(--color-success-contrast);

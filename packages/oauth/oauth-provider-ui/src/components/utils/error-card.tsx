@@ -1,9 +1,9 @@
 import { Trans } from '@lingui/react/macro'
 import { memo, useEffect, useMemo, useState } from 'react'
-import { useRandomString } from '../../hooks/use-random-string.ts'
-import { Api } from '../../lib/api.ts'
-import { JsonErrorResponse } from '../../lib/json-client.ts'
-import { Override } from '../../lib/util.ts'
+import { useRandomString } from '#/hooks/use-random-string.ts'
+import { Api } from '#/lib/api.ts'
+import { JsonErrorResponse } from '#/lib/json-client.ts'
+import { Override } from '#/lib/util.ts'
 import { Admonition, AdmonitionProps } from './admonition.tsx'
 import { ErrorMessage } from './error-message.tsx'
 
